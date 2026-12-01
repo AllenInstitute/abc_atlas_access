@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -639,18 +642,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261130/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261101/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20261101/manifest.json
-which is newer than the most recent manifest file you have previously been working with
 releases/20261130/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261130/manifest.json, run
-type.load_manifest('releases/20261130/manifest.json')
+which is newer than the most recent manifest file you have previously been working with
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261130/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -712,9 +715,6 @@ HMBA--Subcortex-10xMultiome-Marmoset: metadata (csv)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 105M/105M [00:16&lt;00:00, 6.25MMB/s]   
-</pre></div>
-</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of cells =  678917
 </pre></div>
 </div>
@@ -874,9 +874,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>donor.csv: 100%|██████████| 525/525 [00:00&lt;00:00, 10.3kMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -976,9 +973,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>barcoded_cell_sample.csv: 100%|██████████| 30.2k/30.2k [00:00&lt;00:00, 220kMB/s] 
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1283,9 +1277,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 3.59k/3.59k [00:00&lt;00:00, 33.4kMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1636,9 +1627,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_2d_embedding_coordinates.csv: 100%|██████████| 30.5M/30.5M [00:04&lt;00:00, 6.65MMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1805,7 +1793,7 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c64596eb4c72219c8e858f0328ab9c4c7cba55d731a2851a93a62cee7b8caf52.png" src="../_images/c64596eb4c72219c8e858f0328ab9c4c7cba55d731a2851a93a62cee7b8caf52.png" />
+<img alt="../_images/4d1261c902fde72556e1fa888f81d0a9965e0a7ae6bf1f6dbe0b5d3b6aa72d53.png" src="../_images/4d1261c902fde72556e1fa888f81d0a9965e0a7ae6bf1f6dbe0b5d3b6aa72d53.png" />
 </div>
 </div>
 <p>Below we show the region of interest for the Subcortex data. However, that Marmoset does not have fine grained ROIs available and is marked as <code class="docutils literal notranslate"><span class="pre">Br</span> <span class="pre">-</span> <span class="pre">Brain</span></code>. Later in this tutorial, we’ll show the derived regions from the taxonomy.</p>
@@ -1826,7 +1814,7 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/1ddae16830c79cfb6f22b62923c879fa1e065901e08fc1c4b80190300cb6cb6d.png" src="../_images/1ddae16830c79cfb6f22b62923c879fa1e065901e08fc1c4b80190300cb6cb6d.png" />
+<img alt="../_images/c8e145fe6f9ea1884304a3bc51d49dbd0853208071f736ad9626edbed981e1e5.png" src="../_images/c8e145fe6f9ea1884304a3bc51d49dbd0853208071f736ad9626edbed981e1e5.png" />
 </div>
 </div>
 </section>
@@ -1847,9 +1835,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster.csv: 100%|██████████| 64.6k/64.6k [00:00&lt;00:00, 368kMB/s] 
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1919,9 +1904,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term_set.csv: 100%|██████████| 183/183 [00:00&lt;00:00, 2.62kMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1988,9 +1970,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term.csv: 100%|██████████| 252k/252k [00:00&lt;00:00, 1.71MMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -2124,9 +2103,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_to_cluster_annotation_membership.csv: 100%|██████████| 358k/358k [00:00&lt;00:00, 1.81MMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -2506,9 +2482,6 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 39.4M/39.4M [00:06&lt;00:00, 6.23MMB/s]  
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -2648,35 +2621,59 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
   </thead>
   <tbody>
     <tr>
-      <th>AGCTACGTCCAAACAC-P0068_2</th>
-      <td>P0068_2</td>
-      <td>8439</td>
-      <td>3131</td>
-      <td>0.052809</td>
-      <td>CJ23.56.003</td>
-      <td>250114</td>
+      <th>ATCGCTTGTCTAACCT-P0058_1</th>
+      <td>P0058_1</td>
+      <td>4425</td>
+      <td>2027</td>
+      <td>0.000000</td>
+      <td>CJ24.56.001</td>
+      <td>241212</td>
       <td>1</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>NCBITaxon:9483</td>
       <td>...</td>
-      <td>CS20260831_LVL2_1682</td>
+      <td>CS20260831_LVL2_1726</td>
       <td>Nonneuron</td>
-      <td>Microglia</td>
-      <td>cluster_847</td>
+      <td>Pericyte</td>
+      <td>cluster_837</td>
       <td>#999999</td>
-      <td>#995C60</td>
-      <td>#867907</td>
+      <td>#B97300</td>
+      <td>#0fe278</td>
       <td>17</td>
-      <td>1683</td>
-      <td>202</td>
+      <td>1727</td>
+      <td>210</td>
     </tr>
     <tr>
-      <th>GTACACCCACGCAACT-P0037_1</th>
-      <td>P0037_1</td>
-      <td>14962</td>
-      <td>4559</td>
-      <td>0.222681</td>
+      <th>GCAATGAAGACAAAGT-P0015_1</th>
+      <td>P0015_1</td>
+      <td>36341</td>
+      <td>6827</td>
+      <td>0.157013</td>
+      <td>CJ23.56.003</td>
+      <td>240110</td>
+      <td>1</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>NCBITaxon:9483</td>
+      <td>...</td>
+      <td>CS20260831_LVL2_0113</td>
+      <td>CNU-HTH GABA</td>
+      <td>CEN-SLEA-BST GABA</td>
+      <td>cluster_173</td>
+      <td>#E69F00</td>
+      <td>#b69e14</td>
+      <td>#47f67c</td>
+      <td>2</td>
+      <td>114</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>CGGAATCGTTACAACG-P0030_1</th>
+      <td>P0030_1</td>
+      <td>16994</td>
+      <td>4944</td>
+      <td>0.365509</td>
       <td>CJ23.56.003</td>
       <td>240807</td>
       <td>1</td>
@@ -2684,47 +2681,23 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>NCBITaxon:9483</td>
       <td>...</td>
-      <td>CS20260831_LVL2_1398</td>
+      <td>CS20260831_LVL2_1302</td>
       <td>BG</td>
-      <td>STR SST-RSPO2 GABA</td>
-      <td>cluster_1022</td>
+      <td>STRv D2 SPN</td>
+      <td>cluster_1404</td>
       <td>#CBC3E3</td>
-      <td>#f3b79b</td>
-      <td>#c33eeb</td>
+      <td>#98df8a</td>
+      <td>#ecc700</td>
       <td>14</td>
-      <td>1399</td>
-      <td>167</td>
+      <td>1303</td>
+      <td>158</td>
     </tr>
     <tr>
-      <th>CGTTTCTCACCAAAGG-P0037_1</th>
-      <td>P0037_1</td>
-      <td>34829</td>
-      <td>6254</td>
-      <td>0.174866</td>
-      <td>CJ23.56.003</td>
-      <td>240807</td>
-      <td>1</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>NCBITaxon:9483</td>
-      <td>...</td>
-      <td>CS20260831_LVL2_0836</td>
-      <td>TEL Glut</td>
-      <td>L2-3 IT ERC-Pir Glut</td>
-      <td>cluster_1294</td>
-      <td>#88CCEE</td>
-      <td>#569F92</td>
-      <td>#ca6136</td>
-      <td>11</td>
-      <td>837</td>
-      <td>112</td>
-    </tr>
-    <tr>
-      <th>CGGGTCTAGAAGCTAG-P0065_1</th>
-      <td>P0065_1</td>
-      <td>12563</td>
-      <td>4770</td>
-      <td>0.171022</td>
+      <th>GCTCGATCATGAAGTA-P0071_2</th>
+      <td>P0071_2</td>
+      <td>6569</td>
+      <td>3073</td>
+      <td>0.267010</td>
       <td>CJ24.56.001</td>
       <td>250114</td>
       <td>1</td>
@@ -2732,40 +2705,40 @@ Number of unique dataset_label = 1 ['HMBA-Subcortex-10xMultiome-Marmoset']
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>NCBITaxon:9483</td>
       <td>...</td>
-      <td>CS20260831_LVL2_1241</td>
+      <td>CS20260831_LVL2_1382</td>
       <td>BG</td>
-      <td>STRv D1 SPN</td>
-      <td>cluster_143</td>
+      <td>STR SST-RSPO2 GABA</td>
+      <td>cluster_1003</td>
       <td>#CBC3E3</td>
-      <td>#339933</td>
-      <td>#55b2c3</td>
+      <td>#f3b79b</td>
+      <td>#41c8b6</td>
       <td>14</td>
-      <td>1242</td>
-      <td>154</td>
+      <td>1383</td>
+      <td>167</td>
     </tr>
     <tr>
-      <th>CCTGGTAAGGCTCATG-P0070_2</th>
-      <td>P0070_2</td>
-      <td>16883</td>
-      <td>5040</td>
-      <td>0.343984</td>
+      <th>TCCTCTAAGGCGCTAC-P0023_4</th>
+      <td>P0023_4</td>
+      <td>2276</td>
+      <td>1400</td>
+      <td>0.093718</td>
       <td>CJ23.56.003</td>
-      <td>250114</td>
+      <td>240323</td>
       <td>1</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>NCBITaxon:9483</td>
       <td>...</td>
-      <td>CS20260831_LVL2_0550</td>
-      <td>MB-HB GABA</td>
-      <td>SCsu PAX7-COL5A2 GABA</td>
-      <td>cluster_1774</td>
-      <td>#CC79A7</td>
-      <td>#6cbcf9</td>
-      <td>#85b7b3</td>
-      <td>7</td>
-      <td>551</td>
-      <td>80</td>
+      <td>CS20260831_LVL2_1701</td>
+      <td>Nonneuron</td>
+      <td>Oligo OPALIN</td>
+      <td>cluster_7</td>
+      <td>#999999</td>
+      <td>#66391F</td>
+      <td>#27bd1c</td>
+      <td>17</td>
+      <td>1702</td>
+      <td>204</td>
     </tr>
   </tbody>
 </table>
@@ -2857,7 +2830,7 @@ Number of unique Group_order = 212
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/d0e326eb4f58d9857e39f48704d94b96d883ba40b5dcf6c064e2b90397a9cc18.png" src="../_images/d0e326eb4f58d9857e39f48704d94b96d883ba40b5dcf6c064e2b90397a9cc18.png" />
+<img alt="../_images/d952cfb0c38ce39ae5d7bf4e8eba4523d14dee1197bbd8e78e0e4b8ee82bc244.png" src="../_images/d952cfb0c38ce39ae5d7bf4e8eba4523d14dee1197bbd8e78e0e4b8ee82bc244.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2878,7 +2851,7 @@ Number of unique Group_order = 212
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/2e428ddab13a74c7439a0c27698f4790c83a1def4e63b94fa459a28188fde136.png" src="../_images/2e428ddab13a74c7439a0c27698f4790c83a1def4e63b94fa459a28188fde136.png" />
+<img alt="../_images/22a97002229617e9f4aa0319681e4a2e14aae09129b3ad13c1997561cc316d57.png" src="../_images/22a97002229617e9f4aa0319681e4a2e14aae09129b3ad13c1997561cc316d57.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2897,7 +2870,7 @@ Number of unique Group_order = 212
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b397c745b2357f329956c307e603b5fd458606fae26002463e04307c4a1c1f4b.png" src="../_images/b397c745b2357f329956c307e603b5fd458606fae26002463e04307c4a1c1f4b.png" />
+<img alt="../_images/1b3bd3d2a52eff0a1f553b31486271658e3e1b11c57fbbf6b3eedf554794de0d.png" src="../_images/1b3bd3d2a52eff0a1f553b31486271658e3e1b11c57fbbf6b3eedf554794de0d.png" />
 </div>
 </div>
 </section>
@@ -2919,8 +2892,8 @@ Number of unique Group_order = 212
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_to_dominant_region.csv: 100%|██████████| 35.5k/35.5k [00:00&lt;00:00, 225kMB/s]
-cluster_to_neurotransmitter.csv: 100%|██████████| 40.0k/40.0k [00:00&lt;00:00, 185kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_to_dominant_region.csv: 100%|██████████| 35.5k/35.5k [00:00&lt;00:00, 489kMB/s]
+cluster_to_neurotransmitter.csv: 100%|██████████| 40.0k/40.0k [00:00&lt;00:00, 879kMB/s]
 </pre></div>
 </div>
 </div>
@@ -2962,8 +2935,8 @@ cluster_to_neurotransmitter.csv: 100%|██████████| 40.0k/40.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/8edcdb842947d8b4cb4d9e849989f1dda0051f6937b24ddec361f3d68582c9a2.png" src="../_images/8edcdb842947d8b4cb4d9e849989f1dda0051f6937b24ddec361f3d68582c9a2.png" />
-<img alt="../_images/688ec3ffb3e1f77013ed84f96559ee1e217c72fd4b380d90c46260e032352228.png" src="../_images/688ec3ffb3e1f77013ed84f96559ee1e217c72fd4b380d90c46260e032352228.png" />
+<img alt="../_images/70f38a323c1fbaa3f7439bc54d29c16301343c3211b809e18d49c3cb8c07d535.png" src="../_images/70f38a323c1fbaa3f7439bc54d29c16301343c3211b809e18d49c3cb8c07d535.png" />
+<img alt="../_images/dbf1230eeac61a6abe36936cf5edd4d8c687b3ed1ec365e139c08f4d7e6c0c34.png" src="../_images/dbf1230eeac61a6abe36936cf5edd4d8c687b3ed1ec365e139c08f4d7e6c0c34.png" />
 </div>
 </div>
 <p>Plot the Group and Cluster level neurotransmitters.</p>
@@ -2985,8 +2958,8 @@ cluster_to_neurotransmitter.csv: 100%|██████████| 40.0k/40.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/9e055da22b8b518ef858099fafac5eef771fc265dcd2edad9c91194796c40906.png" src="../_images/9e055da22b8b518ef858099fafac5eef771fc265dcd2edad9c91194796c40906.png" />
-<img alt="../_images/d628bbf2030bf9feac2420e403d3fe64e31a1f2ed9e6f7117f418035e4d9532f.png" src="../_images/d628bbf2030bf9feac2420e403d3fe64e31a1f2ed9e6f7117f418035e4d9532f.png" />
+<img alt="../_images/4025be4064ad57dac86411c87c69e5332d4c8274b49c13a6246e6f5e6d0faaf5.png" src="../_images/4025be4064ad57dac86411c87c69e5332d4c8274b49c13a6246e6f5e6d0faaf5.png" />
+<img alt="../_images/778d6723d70ded83dadc42e3acc397e541ab22031466b90efcf2302cce5a895f.png" src="../_images/778d6723d70ded83dadc42e3acc397e541ab22031466b90efcf2302cce5a895f.png" />
 </div>
 </div>
 </section>

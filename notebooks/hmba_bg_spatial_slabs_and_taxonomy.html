@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -643,7 +646,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261101/manifest.json'
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
+  warnings.warn(msg, UserWarning)
+/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
+releases/20261130/manifest.json
+which is newer than the most recent manifest file you have previously been working with
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
+  warnings.warn(msg, OutdatedManifestWarning)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -702,7 +716,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 1.16G/1.16G [00:50&lt;00:00, 22.8MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 1.16G/1.16G [00:41&lt;00:00, 27.9MMB/s]   
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -962,7 +976,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 725M/725M [00:30&lt;00:00, 23.4MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 725M/725M [00:28&lt;00:00, 25.4MMB/s]    
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1119,7 +1133,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 378M/378M [00:22&lt;00:00, 16.5MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 378M/378M [00:12&lt;00:00, 29.7MMB/s]    
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1300,7 +1314,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 21.4k/21.4k [00:00&lt;00:00, 322kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 21.4k/21.4k [00:00&lt;00:00, 210kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1507,7 +1521,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 20.1k/20.1k [00:00&lt;00:00, 384kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 20.1k/20.1k [00:00&lt;00:00, 357kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1714,7 +1728,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 10.6k/10.6k [00:00&lt;00:00, 124kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 10.6k/10.6k [00:00&lt;00:00, 180kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1941,7 +1955,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 680M/680M [00:36&lt;00:00, 18.5MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 680M/680M [00:24&lt;00:00, 27.2MMB/s]    
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2034,7 +2048,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 438M/438M [00:17&lt;00:00, 24.5MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 438M/438M [00:15&lt;00:00, 27.9MMB/s]    
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2134,7 +2148,10 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 131M/131M [00:06&lt;00:00, 20.3MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv:   0%|          | 0.00/131M [00:00&lt;?, ?MB/s]
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>slab_plane_coordinates.csv: 100%|██████████| 131M/131M [00:04&lt;00:00, 27.3MMB/s] 
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2253,7 +2270,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 3.98k/3.98k [00:00&lt;00:00, 38.3kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 3.98k/3.98k [00:00&lt;00:00, 27.2kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2491,7 +2508,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 448M/448M [00:16&lt;00:00, 26.5MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 448M/448M [00:13&lt;00:00, 32.2MMB/s] 
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2611,7 +2628,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 275M/275M [00:10&lt;00:00, 25.4MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 275M/275M [00:08&lt;00:00, 31.7MMB/s]   
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2731,7 +2748,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 116M/116M [00:04&lt;00:00, 24.6MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 116M/116M [00:04&lt;00:00, 27.5MMB/s]   
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -3025,11 +3042,11 @@ Expression matrix files: ['Xenium-CJ23.56.004-BG-batch-normalized/ln', 'Xenium-C
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H22.30.001.CX.16.Plane.07.geojson: 100%|██████████| 5.47k/5.47k [00:00&lt;00:00, 39.6kMB/s]
-H22.30.001.CX.17.Plane.07.geojson: 100%|██████████| 8.08k/8.08k [00:00&lt;00:00, 131kMB/s]
-H22.30.001.CX.19.Plane.07.geojson: 100%|██████████| 5.97k/5.97k [00:00&lt;00:00, 130kMB/s]
-H22.30.001.CX.20.Plane.03.geojson: 100%|██████████| 3.00k/3.00k [00:00&lt;00:00, 23.6kMB/s]
-H22.30.001.CX.20.Plane.05.geojson: 100%|██████████| 2.35k/2.35k [00:00&lt;00:00, 25.0kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H22.30.001.CX.16.Plane.07.geojson: 100%|██████████| 5.47k/5.47k [00:00&lt;00:00, 49.2kMB/s]
+H22.30.001.CX.17.Plane.07.geojson: 100%|██████████| 8.08k/8.08k [00:00&lt;00:00, 102kMB/s]
+H22.30.001.CX.19.Plane.07.geojson: 100%|██████████| 5.97k/5.97k [00:00&lt;00:00, 52.6kMB/s]
+H22.30.001.CX.20.Plane.03.geojson: 100%|██████████| 3.00k/3.00k [00:00&lt;00:00, 46.6kMB/s]
+H22.30.001.CX.20.Plane.05.geojson: 100%|██████████| 2.35k/2.35k [00:00&lt;00:00, 40.0kMB/s]
 </pre></div>
 </div>
 <img alt="../_images/4df19456b23d09fd10003888f4fca10e4dfd6e5808e3e066606e091af91d28ee.png" src="../_images/4df19456b23d09fd10003888f4fca10e4dfd6e5808e3e066606e091af91d28ee.png" />
@@ -3055,11 +3072,11 @@ H22.30.001.CX.20.Plane.05.geojson: 100%|██████████| 2.35k/2.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>QM23.50.001.CX.42.Plane.03.geojson: 100%|██████████| 2.33k/2.33k [00:00&lt;00:00, 40.5kMB/s]
-QM23.50.001.CX.43.Plane.07.geojson: 100%|██████████| 2.99k/2.99k [00:00&lt;00:00, 53.5kMB/s]
-QM23.50.001.CX.44.Plane.05.geojson: 100%|██████████| 5.53k/5.53k [00:00&lt;00:00, 91.0kMB/s]
-QM23.50.001.CX.45.Plane.05.geojson: 100%|██████████| 6.83k/6.83k [00:00&lt;00:00, 58.3kMB/s]
-QM23.50.001.CX.46.Plane.05.geojson: 100%|██████████| 5.00k/5.00k [00:00&lt;00:00, 95.0kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>QM23.50.001.CX.42.Plane.03.geojson: 100%|██████████| 2.33k/2.33k [00:00&lt;00:00, 28.3kMB/s]
+QM23.50.001.CX.43.Plane.07.geojson: 100%|██████████| 2.99k/2.99k [00:00&lt;00:00, 38.4kMB/s]
+QM23.50.001.CX.44.Plane.05.geojson: 100%|██████████| 5.53k/5.53k [00:00&lt;00:00, 79.0kMB/s]
+QM23.50.001.CX.45.Plane.05.geojson: 100%|██████████| 6.83k/6.83k [00:00&lt;00:00, 51.3kMB/s]
+QM23.50.001.CX.46.Plane.05.geojson: 100%|██████████| 5.00k/5.00k [00:00&lt;00:00, 73.0kMB/s]
 </pre></div>
 </div>
 <img alt="../_images/756397724003260a90d37f5c411c60c11ba1add127c918f5a9a2ba76f1de02b6.png" src="../_images/756397724003260a90d37f5c411c60c11ba1add127c918f5a9a2ba76f1de02b6.png" />
@@ -3085,11 +3102,11 @@ QM23.50.001.CX.46.Plane.05.geojson: 100%|██████████| 5.00k/5
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.05.geojson: 100%|██████████| 6.43k/6.43k [00:00&lt;00:00, 53.2kMB/s]
-CJ23.56.004.CX.42.Plane.22.geojson: 100%|██████████| 7.33k/7.33k [00:00&lt;00:00, 68.0kMB/s]
-CJ23.56.004.CX.43.Plane.05.geojson: 100%|██████████| 12.2k/12.2k [00:00&lt;00:00, 308kMB/s]
-CJ23.56.004.CX.43.Plane.15.geojson: 100%|██████████| 9.98k/9.98k [00:00&lt;00:00, 127kMB/s]
-CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 5.76k/5.76k [00:00&lt;00:00, 85.0kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.05.geojson: 100%|██████████| 6.43k/6.43k [00:00&lt;00:00, 99.4kMB/s]
+CJ23.56.004.CX.42.Plane.22.geojson: 100%|██████████| 7.33k/7.33k [00:00&lt;00:00, 138kMB/s]
+CJ23.56.004.CX.43.Plane.05.geojson: 100%|██████████| 12.2k/12.2k [00:00&lt;00:00, 170kMB/s]
+CJ23.56.004.CX.43.Plane.15.geojson: 100%|██████████| 9.98k/9.98k [00:00&lt;00:00, 155kMB/s]
+CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 5.76k/5.76k [00:00&lt;00:00, 56.4kMB/s]
 </pre></div>
 </div>
 <img alt="../_images/ada68e0b6998089df5b21d7737428e86e2d91f1ee6bce89a0d2717ec88746d9d.png" src="../_images/ada68e0b6998089df5b21d7737428e86e2d91f1ee6bce89a0d2717ec88746d9d.png" />
@@ -3157,14 +3174,6 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 5.76k/5
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster.csv: 100%|██████████| 79.9k/79.9k [00:00&lt;00:00, 878kMB/s]
-cluster_annotation_term_set.csv: 100%|██████████| 223/223 [00:00&lt;00:00, 3.22kMB/s]
-cluster_annotation_term.csv: 100%|██████████| 207k/207k [00:00&lt;00:00, 1.16MMB/s] 
-cluster_to_cluster_annotation_membership.csv: 100%|██████████| 569k/569k [00:00&lt;00:00, 3.94MMB/s] 
-</pre></div>
-</div>
-</div>
 </div>
 <p>Each of the three species has been mapped to the HMBA 10X taxonomy using MapMyCells. Below, we load the mapping of each cell into the taxonomy. The mmc_results contain quality metrics for the full mapping however, for this tutorial we will only utilize the mapping of cell -&gt; Cluster.</p>
 <p>Again, we load each species.</p>
@@ -3188,9 +3197,9 @@ cluster_to_cluster_annotation_membership.csv: 100%|█████████�
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mmc_results.csv: 100%|██████████| 898M/898M [00:40&lt;00:00, 22.3MMB/s]    
-mmc_results.csv: 100%|██████████| 514M/514M [00:25&lt;00:00, 20.3MMB/s]    
-mmc_results.csv: 100%|██████████| 215M/215M [00:09&lt;00:00, 21.9MMB/s]    
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mmc_results.csv: 100%|██████████| 898M/898M [00:43&lt;00:00, 20.8MMB/s]    
+mmc_results.csv: 100%|██████████| 514M/514M [00:18&lt;00:00, 27.1MMB/s]    
+mmc_results.csv: 100%|██████████| 215M/215M [00:07&lt;00:00, 28.0MMB/s]   
 </pre></div>
 </div>
 </div>

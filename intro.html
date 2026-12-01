@@ -296,6 +296,7 @@
 <li class="toctree-l2"><a class="reference internal" href="descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -375,6 +376,8 @@
 <li class="toctree-l2"><a class="reference internal" href="notebooks/sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -614,7 +617,7 @@ S3 bucket as a AWS Public Dataset, <a class="reference external" href="https://a
 No account or login is required for access. <em><strong>The purpose of this repo is to
 provide an overview of the available data, how to download and use it through
 example use cases.</strong></em></p>
-<p>The current data release includes:</p>
+<p>The Fall 2026 public beta data release includes:</p>
 <ul class="simple">
 <li><p><strong><a class="reference internal" href="descriptions/WMB_dataset.html"><span class="std std-doc">Mouse whole-brain transcriptomic cell type atlas</span></a>
 (Hongkui Zeng)</strong></p></li>
@@ -630,8 +633,6 @@ example use cases.</strong></em></p>
 <li><p><strong><a class="reference internal" href="descriptions/ASAP-PMDBS_dataset.html"><span class="std std-doc">Human Postmortem-Derived Brain Sequencing Collection</span></a>
 (ASAP)</strong></p></li>
 <li><p><strong><a class="reference internal" href="descriptions/HMBA-BG_dataset.html"><span class="std std-doc">Human-Mammalian Brain - Basal Ganglia</span></a>
-(HMBA)</strong></p></li>
-<li><p><strong><a class="reference internal" href="descriptions/HMBA-Subcortex-Marmoset-dataset.html"><span class="std std-doc">Human and Mammalian Brain - Subcortex Marmoset</span></a>
 (HMBA)</strong></p></li>
 <li><p><strong><a class="reference internal" href="descriptions/SEA-AD-dataset.html"><span class="std std-doc">SEA-AD: Multiregion and Caudate datasets</span></a>
 (SEA-AD)</strong></p></li>
@@ -676,9 +677,7 @@ mouse brain</span></a>
 (Kimberly Siletti)</strong></p></li>
 <li><p><strong><a class="reference internal" href="descriptions/ASAP-PMDBS_notebooks.html"><span class="std std-doc">Human Postmortem-Derived Brain Sequencing Collection</span></a>
 (ASAP)</strong></p></li>
-<li><p><strong><a class="reference internal" href="descriptions/HMBA-BG_notebooks.html"><span class="std std-doc">Human and Mammalian Brain - Basal Ganglia</span></a>
-(HMBA)</strong></p></li>
-<li><p><strong><a class="reference internal" href="descriptions/HMBA-Subcortex-Marmoset-notebooks.html"><span class="std std-doc">Human and Mammalian Brain - Subcortex Marmoset</span></a>
+<li><p><strong><a class="reference internal" href="descriptions/HMBA-BG_notebooks.html"><span class="std std-doc">Human-Mammalian Brain - Basal Ganglia</span></a>
 (HMBA)</strong></p></li>
 <li><p><strong><a class="reference internal" href="descriptions/SEA-AD-notebooks.html"><span class="std std-doc">SEA-AD: Multiregion and Caudate datasets</span></a>
 (SEA-AD)</strong></p></li>
@@ -687,6 +686,24 @@ mouse brain</span></a>
 <section id="release-notes">
 <h2>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><strong>[Release (version 20261201), abc_atlas_access (v1.4.4)]</strong></p>
+<ul>
+<li><p>SEA-AD-CaH-Xenium</p>
+<ul>
+<li><p>Added approximately 1.5 million spatial transcriptomes with assignments
+into the CaH taxonomy</p></li>
+</ul>
+</li>
+<li><p>SEA-AD various</p>
+<ul>
+<li><p>Fixed bug in combined race column with missing Hispanic marking data.</p></li>
+<li><p>Removed extra space in LSX Neighborhood name in SEA-AD-CaH-taxonomy</p></li>
+</ul>
+</li>
+<li><p>Update to Marmoset Subcortex geojsons. They are now in the slab plane
+coordinate systems.</p></li>
+</ul>
+</li>
 <li><p><strong>[Release (version 20261130), abc_atlas_access (v1.4.3)]</strong></p>
 <ul>
 <li><p>Release Marmoset Subcortical data, both snRNAseq and Xenium Spatial.</p>
@@ -735,22 +752,6 @@ spatial transform.</p></li>
 <li><p>SEA-AD-Multiregion-10X and SEA-AD-CaH-10X</p>
 <ul>
 <li><p>Update Race value colors.</p></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p><strong>[Release (version 20260711), abc_atlas_access (v1.4.0)]</strong></p>
-<ul>
-<li><p>SEA-AD-Multiregion-10X</p>
-<ul>
-<li><p>Added 10 region SEA-AD dataset with taxonomy.</p></li>
-<li><p>8 Million single nuclei transcriptoms</p></li>
-</ul>
-</li>
-<li><p>SEA-AD-CaH-10X</p>
-<ul>
-<li><p>Added SEA-AD Caudate Nucleus 10X dataset with taxonomy.</p></li>
-<li><p>~800 thousand single nuclei transcriptoms</p></li>
 </ul>
 </li>
 </ul>

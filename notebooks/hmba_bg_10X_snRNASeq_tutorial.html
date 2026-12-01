@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -628,18 +631,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261031/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20260711/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20260711/manifest.json
+releases/20261130/manifest.json
 which is newer than the most recent manifest file you have previously been working with
-releases/20261031/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261031/manifest.json, run
-type.load_manifest('releases/20261031/manifest.json')
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261031/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -848,124 +851,124 @@ type.load_manifest('releases/20261031/manifest.json')
   </thead>
   <tbody>
     <tr>
-      <th>AGCTGCTCACAATGTT-2435_E06</th>
-      <td>AGCTGCTCACAATGTT</td>
+      <th>GAACACAAGGCAATAG-2341_C02</th>
+      <td>GAACACAAGGCAATAG</td>
       <td>H24.30.003</td>
-      <td>2435_E06</td>
-      <td>L8XR_240912_21_G11</td>
-      <td>a9bbfeeac0d7cb34a8ddd220e1cb2be1de62d177</td>
-      <td>0.063492</td>
-      <td>6728.0</td>
+      <td>2341_C02</td>
+      <td>L8XR_240725_01_C05</td>
+      <td>12af51e2b66778a956ef18abf9cf4fb2ec0db070</td>
+      <td>0.137931</td>
+      <td>9618.0</td>
       <td>HMBA-10xMultiome-BG-Cross-Species</td>
       <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>282d0ba1-30f5-420a-8b1f-80d949c20f88</td>
-      <td>...</td>
-      <td>#f2ca7d</td>
-      <td>#6ec0da</td>
-      <td>#604f15</td>
-      <td>#e16c95</td>
-      <td>#66e7e2</td>
-      <td>1</td>
-      <td>10</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <th>CGTTAGGTCAGGTTTA-2305_F01</th>
-      <td>CGTTAGGTCAGGTTTA</td>
-      <td>H24.30.003</td>
-      <td>2305_F01</td>
-      <td>L8XR_240705_01_B06</td>
-      <td>181c2031341a74bdcb4f29ff2d79b04d9759187e</td>
-      <td>0.028571</td>
-      <td>4233.0</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>d47d1928-e93a-4dc2-9120-cdd7dfc10e0d</td>
-      <td>...</td>
-      <td>#f2ca7d</td>
-      <td>#cba5ec</td>
-      <td>#51cd80</td>
-      <td>#5713c3</td>
-      <td>#e16bfe</td>
-      <td>4</td>
-      <td>265</td>
-      <td>15</td>
-      <td>1</td>
-      <td>11</td>
-    </tr>
-    <tr>
-      <th>GGTCTTTGTTTATCGC-1068_B07</th>
-      <td>GGTCTTTGTTTATCGC</td>
-      <td>Q21.26.002</td>
-      <td>1068_B07</td>
-      <td>L8XR_220210_02_C04</td>
-      <td>3dcfc8f873b5cc75274575e4f4ee380b88e2c7eb</td>
-      <td>0.000000</td>
-      <td>3197.0</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>7c0d205a-2a59-46e3-9be1-47c01b891a8c</td>
-      <td>...</td>
-      <td>#f2ca7d</td>
-      <td>#6ec0da</td>
-      <td>#604f15</td>
-      <td>#e16c95</td>
-      <td>#83d8d6</td>
-      <td>1</td>
-      <td>26</td>
-      <td>1</td>
-      <td>1</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <th>GAGCGGTCATGGAGGC-2355_A02</th>
-      <td>GAGCGGTCATGGAGGC</td>
-      <td>H24.30.001</td>
-      <td>2355_A02</td>
-      <td>L8XR_240801_02_D11</td>
-      <td>cd124e455c046ce14e80935d78fc6b6dc5f9337f</td>
-      <td>0.027397</td>
-      <td>29919.0</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>be4c8af4-671e-4926-b085-fd070efc8e02</td>
-      <td>...</td>
-      <td>#19613b</td>
-      <td>#d0b83c</td>
-      <td>#1655f2</td>
-      <td>#1f77b4</td>
-      <td>#94d3dd</td>
-      <td>10</td>
-      <td>1046</td>
-      <td>50</td>
-      <td>3</td>
-      <td>31</td>
-    </tr>
-    <tr>
-      <th>TCACGGATCCGGTTGA-P0018_1</th>
-      <td>TCACGGATCCGGTTGA</td>
-      <td>CJ23.56.003</td>
-      <td>P0018_1</td>
-      <td>LPLCXR_231206_1_C8</td>
-      <td>240110</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>HMBA-10xMultiome-BG-Cross-Species</td>
-      <td>e04817fd-b748-4d33-80e4-18da3e65aa1d</td>
+      <td>25541c4b-1ecc-478f-bfc1-e80d344d2ea3</td>
       <td>...</td>
       <td>#f2ca7d</td>
       <td>#8605d4</td>
       <td>#def476</td>
       <td>#488edc</td>
-      <td>#e1a176</td>
+      <td>#a9de1a</td>
       <td>3</td>
-      <td>156</td>
+      <td>142</td>
       <td>9</td>
       <td>1</td>
       <td>7</td>
+    </tr>
+    <tr>
+      <th>AGCGCCTAGGAACACA-936_A03</th>
+      <td>AGCGCCTAGGAACACA</td>
+      <td>QM21.26.003</td>
+      <td>936_A03</td>
+      <td>L8XR_211118_02_A04</td>
+      <td>e946e3431119b6cb98f3f85b4952fb474e4cde3f</td>
+      <td>0.000000</td>
+      <td>14859.0</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>54d28ea7-fe98-41b3-9d6e-19be6877918b</td>
+      <td>...</td>
+      <td>#19613b</td>
+      <td>#d0b83c</td>
+      <td>#253c8c</td>
+      <td>#98df8a</td>
+      <td>#f2fe1b</td>
+      <td>10</td>
+      <td>1237</td>
+      <td>54</td>
+      <td>3</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>TATAGGTGTTAAATGC-1233_A02</th>
+      <td>TATAGGTGTTAAATGC</td>
+      <td>H20.30.001</td>
+      <td>1233_A02</td>
+      <td>L8XR_220505_02_F05</td>
+      <td>5875a6b47d77ef336850b7222cbdb0d2ac450f83</td>
+      <td>0.000000</td>
+      <td>3152.0</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>f85727ae-7be9-4acb-9d21-9c9de49554b7</td>
+      <td>...</td>
+      <td>#f2ca7d</td>
+      <td>#cba5ec</td>
+      <td>#226a65</td>
+      <td>#c3ec86</td>
+      <td>#69084d</td>
+      <td>4</td>
+      <td>281</td>
+      <td>17</td>
+      <td>1</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>TTAGCAATCCTTGTTG-2551_1_F01</th>
+      <td>TTAGCAATCCTTGTTG</td>
+      <td>H24.30.007</td>
+      <td>2551_1_F01</td>
+      <td>L8XR_241107_21_H09</td>
+      <td>488a55e190504b0a3f41fa3c77e8539ebf9c97b6</td>
+      <td>0.012658</td>
+      <td>2367.0</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>7907a367-f6ef-4d1d-8dd9-2ccb46cde85b</td>
+      <td>...</td>
+      <td>#f2ca7d</td>
+      <td>#aa6dec</td>
+      <td>#761646</td>
+      <td>#cbfc1e</td>
+      <td>#526fd1</td>
+      <td>2</td>
+      <td>99</td>
+      <td>4</td>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>CATCAATCAAACGCGA-2289_D04</th>
+      <td>CATCAATCAAACGCGA</td>
+      <td>H24.30.003</td>
+      <td>2289_D04</td>
+      <td>L8XR_240627_21_A02</td>
+      <td>65dd629a0037be17954a4fe363a62a5de2075478</td>
+      <td>0.040000</td>
+      <td>12446.0</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>HMBA-10xMultiome-BG-Cross-Species</td>
+      <td>9be8c71b-b4fd-4dd1-b67a-e217a03f473b</td>
+      <td>...</td>
+      <td>#19613b</td>
+      <td>#ce4c27</td>
+      <td>#eea495</td>
+      <td>#708297</td>
+      <td>#a3e576</td>
+      <td>7</td>
+      <td>535</td>
+      <td>29</td>
+      <td>3</td>
+      <td>19</td>
     </tr>
   </tbody>
 </table>
@@ -1021,7 +1024,7 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 1.15M/1.15M [00:01&lt;00:00, 1.08MMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 1.15M/1.15M [00:00&lt;00:00, 6.74MMB/s]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of aligned genes =  16630
@@ -1126,7 +1129,7 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 115M/115M [00:09&lt;00:00, 12.5MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 115M/115M [00:04&lt;00:00, 26.7MMB/s]   
 </pre></div>
 </div>
 </div>
@@ -1432,13 +1435,13 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/215a582081d3ed9e0a1dd821b6492671e56190b186b0abe6586f2edbc7cb0201.png" src="../_images/215a582081d3ed9e0a1dd821b6492671e56190b186b0abe6586f2edbc7cb0201.png" />
-<img alt="../_images/23950acd1075cdb9d03942e6ed57a7872a841f4067c095bf64cb8ba13f051cad.png" src="../_images/23950acd1075cdb9d03942e6ed57a7872a841f4067c095bf64cb8ba13f051cad.png" />
-<img alt="../_images/02dd62a3f3508e45477f9b08810c872a5f1796e65bed21babacad9836e42aa5f.png" src="../_images/02dd62a3f3508e45477f9b08810c872a5f1796e65bed21babacad9836e42aa5f.png" />
-<img alt="../_images/3f1d165318c19588b8f7daaf0014bdba42ff4d3757c62a7efe6ae7ed44fa8ec8.png" src="../_images/3f1d165318c19588b8f7daaf0014bdba42ff4d3757c62a7efe6ae7ed44fa8ec8.png" />
-<img alt="../_images/621096abfe5bf859bfde1a09c52747526f49722ffe7cc51b17083258545891c2.png" src="../_images/621096abfe5bf859bfde1a09c52747526f49722ffe7cc51b17083258545891c2.png" />
-<img alt="../_images/2926d5e2a58ca5d007a657e0a8028655a0e48e12b176446613f592e6eec2f22c.png" src="../_images/2926d5e2a58ca5d007a657e0a8028655a0e48e12b176446613f592e6eec2f22c.png" />
-<img alt="../_images/5f9771399ec3ae3476e5736f8164e4222664690ac8222153b7fb033a36d3c730.png" src="../_images/5f9771399ec3ae3476e5736f8164e4222664690ac8222153b7fb033a36d3c730.png" />
+<img alt="../_images/142d6d3baca20cf685b5514a6cea8b7879120efb7bdcc1a39ea7d8627d4a727c.png" src="../_images/142d6d3baca20cf685b5514a6cea8b7879120efb7bdcc1a39ea7d8627d4a727c.png" />
+<img alt="../_images/e865359fbae8892c17bc9da0939b3f75f41b8cc7da1c257679de313169c3d26b.png" src="../_images/e865359fbae8892c17bc9da0939b3f75f41b8cc7da1c257679de313169c3d26b.png" />
+<img alt="../_images/382d34f1ce163e4c2ec67079dec44de8a4e10f528560fac8eedf01fb758400e8.png" src="../_images/382d34f1ce163e4c2ec67079dec44de8a4e10f528560fac8eedf01fb758400e8.png" />
+<img alt="../_images/c6af7797535e6eb14f956eb38c1dfb1361ff07ddaf094903877c51e5c6edec66.png" src="../_images/c6af7797535e6eb14f956eb38c1dfb1361ff07ddaf094903877c51e5c6edec66.png" />
+<img alt="../_images/0450ca42d3ab66f39c5afc0273e2f1ca2a1656ecea4e5754dee15f05610517d3.png" src="../_images/0450ca42d3ab66f39c5afc0273e2f1ca2a1656ecea4e5754dee15f05610517d3.png" />
+<img alt="../_images/695bf512197c3f131a703b1055b4dfe61a3104bd85666c27007e4b4c458d7949.png" src="../_images/695bf512197c3f131a703b1055b4dfe61a3104bd85666c27007e4b4c458d7949.png" />
+<img alt="../_images/91d3c6000ea5a7c8717aa37f2c91d93a8772a6e785a74586239a2584751a290d.png" src="../_images/91d3c6000ea5a7c8717aa37f2c91d93a8772a6e785a74586239a2584751a290d.png" />
 </div>
 </div>
 <p>To learn more about the taxonomy and metadata used in this notebook see the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/hmba_bg_clustering_analysis_and_annotation.html">HMBA-BG Clustering Analysis and Taxonomy notebook</a>.</p>

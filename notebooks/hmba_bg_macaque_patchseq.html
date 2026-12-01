@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -635,25 +638,23 @@
     <span class="n">cache_dir</span><span class="o">=</span><span class="n">download_base</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">abc_cache</span><span class="o">.</span><span class="n">list_manifest_file_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'releases/20261031/manifest.json'</span><span class="p">)</span>
-<span class="n">abc_cache</span><span class="o">.</span><span class="n">load_manifest</span><span class="p">(</span><span class="s1">'releases/20261031/manifest.json'</span><span class="p">)</span>
 <span class="n">abc_cache</span><span class="o">.</span><span class="n">current_manifest</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261031/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20260711/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20260711/manifest.json
+releases/20261130/manifest.json
 which is newer than the most recent manifest file you have previously been working with
-releases/20261031/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261031/manifest.json, run
-type.load_manifest('releases/20261031/manifest.json')
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261031/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -686,9 +687,9 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 109k/109k [00:00&lt;00:00, 349kMB/s]  
-donor.csv: 100%|██████████| 6.56k/6.56k [00:00&lt;00:00, 36.6kMB/s]
-library.csv: 100%|██████████| 142k/142k [00:00&lt;00:00, 533kMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 109k/109k [00:00&lt;00:00, 900kMB/s]  
+donor.csv: 100%|██████████| 6.56k/6.56k [00:00&lt;00:00, 65.6kMB/s]
+library.csv: 100%|██████████| 142k/142k [00:00&lt;00:00, 888kMB/s]  
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -894,7 +895,10 @@ library.csv: 100%|██████████| 142k/142k [00:00&lt;00:00, 533
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 1.68k/1.68k [00:00&lt;00:00, 19.7kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv:   0%|          | 0.00/1.68k [00:00&lt;?, ?MB/s]
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 1.68k/1.68k [00:00&lt;00:00, 31.3kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1194,7 +1198,7 @@ library.csv: 100%|██████████| 142k/142k [00:00&lt;00:00, 533
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 3.33M/3.33M [00:02&lt;00:00, 1.58MMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 3.33M/3.33M [00:00&lt;00:00, 15.5MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1295,12 +1299,15 @@ library.csv: 100%|██████████| 142k/142k [00:00&lt;00:00, 533
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>loading file: HMBA-Macaque-PatchSeq-BG
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HMBA-Macaque-PatchSeq-BG-log2.h5ad: 100%|██████████| 63.8M/63.8M [00:37&lt;00:00, 1.72MMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HMBA-Macaque-PatchSeq-BG-log2.h5ad: 100%|██████████| 63.8M/63.8M [00:02&lt;00:00, 22.7MMB/s]  
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> - time taken:  0.17814599999999992
-total time taken: 2.893528
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> - time taken:  0.13434300000000032
+total time taken: 0.7639569999999996
 	total cells: 717 processed cells: 717
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1608,7 +1615,7 @@ total time taken: 2.893528
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mmc_results.csv: 100%|██████████| 201k/201k [00:00&lt;00:00, 420kMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mmc_results.csv: 100%|██████████| 201k/201k [00:00&lt;00:00, 1.94MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2051,7 +2058,7 @@ total time taken: 2.893528
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ap_features.csv: 100%|██████████| 496k/496k [00:00&lt;00:00, 824kMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ap_features.csv: 100%|██████████| 496k/496k [00:00&lt;00:00, 4.50MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2318,7 +2325,7 @@ total time taken: 2.893528
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>morphology_features.csv: 100%|██████████| 97.4k/97.4k [00:00&lt;00:00, 404kMB/s] 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>morphology_features.csv: 100%|██████████| 97.4k/97.4k [00:00&lt;00:00, 1.04MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>

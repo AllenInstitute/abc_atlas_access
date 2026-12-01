@@ -295,6 +295,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -374,6 +375,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -628,9 +631,9 @@
 <p><strong>Change the download_base variable to where you would like to download the data in your system or a location where a cache is already available.</strong></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download_base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../../data/abc_atlas/'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download_base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../../data/abc_atlas'</span><span class="p">)</span>
 <span class="n">abc_cache</span> <span class="o">=</span> <span class="n">AbcProjectCache</span><span class="o">.</span><span class="n">from_cache_dir</span><span class="p">(</span>
-   <span class="n">download_base</span>
+    <span class="n">cache_dir</span><span class="o">=</span><span class="n">download_base</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">abc_cache</span><span class="o">.</span><span class="n">current_manifest</span>
@@ -638,18 +641,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261031/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20260711/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20260711/manifest.json
+releases/20261130/manifest.json
 which is newer than the most recent manifest file you have previously been working with
-releases/20261031/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261031/manifest.json, run
-type.load_manifest('releases/20261031/manifest.json')
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261031/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -709,7 +712,7 @@ SEA-AD-CaH-10X: metadata (csv)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 161M/161M [00:15&lt;00:00, 10.3MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 161M/161M [00:04&lt;00:00, 36.9MMB/s]   
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/abc_project_cache.py:643: DtypeWarning: Columns (0: alignment_job_id) have mixed types. Specify dtype option on import or set low_memory=False.
   return pd.read_csv(path, **kwargs)
 </pre></div>
@@ -890,7 +893,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>donor.csv: 100%|██████████| 8.69k/8.69k [00:00&lt;00:00, 104kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>donor.csv: 100%|██████████| 8.69k/8.69k [00:00&lt;00:00, 133kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1096,7 +1099,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>library.csv: 100%|██████████| 7.64k/7.64k [00:00&lt;00:00, 109kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>library.csv: 100%|██████████| 7.64k/7.64k [00:00&lt;00:00, 177kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1217,7 +1220,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>disease.csv: 100%|██████████| 8.13k/8.13k [00:00&lt;00:00, 118kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>disease.csv: 100%|██████████| 8.13k/8.13k [00:00&lt;00:00, 111kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1546,7 +1549,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 15.6k/15.6k [00:00&lt;00:00, 192kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 15.6k/15.6k [00:00&lt;00:00, 262kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1957,7 +1960,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_2d_embedding_coordinates.csv: 100%|██████████| 41.1M/41.1M [00:03&lt;00:00, 13.7MMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_2d_embedding_coordinates.csv: 100%|██████████| 41.0M/41.0M [00:01&lt;00:00, 38.1MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1990,28 +1993,28 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
   <tbody>
     <tr>
       <th>AAACCCAAGAATCTAG-1336_B04</th>
-      <td>13.205919</td>
-      <td>4.357159</td>
+      <td>8.803166</td>
+      <td>4.207863</td>
     </tr>
     <tr>
       <th>AAACCCAAGCACAAAT-1336_B04</th>
-      <td>13.403980</td>
-      <td>2.630821</td>
+      <td>-9.733082</td>
+      <td>-6.134886</td>
     </tr>
     <tr>
       <th>AAACCCAAGGGACTGT-1336_B04</th>
-      <td>10.594164</td>
-      <td>1.961733</td>
+      <td>-0.594660</td>
+      <td>-0.986965</td>
     </tr>
     <tr>
       <th>AAACCCACAATTTCCT-1336_B04</th>
-      <td>6.760588</td>
-      <td>0.988031</td>
+      <td>-5.920165</td>
+      <td>4.691078</td>
     </tr>
     <tr>
       <th>AAACCCACAGCAATTC-1336_B04</th>
-      <td>4.390634</td>
-      <td>3.214746</td>
+      <td>1.543822</td>
+      <td>-3.450692</td>
     </tr>
   </tbody>
 </table>
@@ -2127,7 +2130,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/72c38ed393750bfd3f475e6e4569a5e970e319eb9cbd8cf12968c2911b71ae8a.png" src="../_images/72c38ed393750bfd3f475e6e4569a5e970e319eb9cbd8cf12968c2911b71ae8a.png" />
+<img alt="../_images/754923d0a25546e0893fe61bfd35ee192aa2089aaf9402b6f9ee70f70ee8633d.png" src="../_images/754923d0a25546e0893fe61bfd35ee192aa2089aaf9402b6f9ee70f70ee8633d.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2147,7 +2150,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/004e24539467a9c7c2e220b55b00109eef4f8db21fc036914cb6a279d9f0192b.png" src="../_images/004e24539467a9c7c2e220b55b00109eef4f8db21fc036914cb6a279d9f0192b.png" />
+<img alt="../_images/c7d2c9e759b432544becd25c8f611a64dccb52ee914ab992dfcb73be9ebc6b22.png" src="../_images/c7d2c9e759b432544becd25c8f611a64dccb52ee914ab992dfcb73be9ebc6b22.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2167,7 +2170,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f07651f9921ee70dc0ffdcc50ebb632f840ff6d0b7fd38926f167cebfd7a1270.png" src="../_images/f07651f9921ee70dc0ffdcc50ebb632f840ff6d0b7fd38926f167cebfd7a1270.png" />
+<img alt="../_images/6e0bdf4db4971ccbfda8023e339ad842ad2703b20f5a30cc0f1b3283ca35bd24.png" src="../_images/6e0bdf4db4971ccbfda8023e339ad842ad2703b20f5a30cc0f1b3283ca35bd24.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2187,7 +2190,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/a6dd37517251a0a9b81a4d31824aeb65af20bcbb97639ef5fd406508901c21cd.png" src="../_images/a6dd37517251a0a9b81a4d31824aeb65af20bcbb97639ef5fd406508901c21cd.png" />
+<img alt="../_images/c81364fa53661b47c3d0b15689b27403a3f095bc66836393c3fa19af062595e1.png" src="../_images/c81364fa53661b47c3d0b15689b27403a3f095bc66836393c3fa19af062595e1.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2207,7 +2210,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/eccb4c60b779b368f1e2afb7cd698b0c8a441a6058c8401701df5b021c98035c.png" src="../_images/eccb4c60b779b368f1e2afb7cd698b0c8a441a6058c8401701df5b021c98035c.png" />
+<img alt="../_images/06496fd86133c4b4aef9cf1029c828bd2673268f3ae75a544c4d11aaca2ad7be.png" src="../_images/06496fd86133c4b4aef9cf1029c828bd2673268f3ae75a544c4d11aaca2ad7be.png" />
 </div>
 </div>
 <p>New we plot the UMAP with for the various disease markers in the data.</p>
@@ -2231,16 +2234,16 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/fea6cb20399467e6e6ef68a84a4f9d727225efa91a02057d81d66bb9bf089c17.png" src="../_images/fea6cb20399467e6e6ef68a84a4f9d727225efa91a02057d81d66bb9bf089c17.png" />
-<img alt="../_images/04d83803c098071f92b64f4f941baea4e86a8d10ebba80d0b37df7990b0b1e9f.png" src="../_images/04d83803c098071f92b64f4f941baea4e86a8d10ebba80d0b37df7990b0b1e9f.png" />
-<img alt="../_images/3e379e1d1b7ec8fec216ca7f05f5d34999fb1f398142f611fbc8c746dd7aea0e.png" src="../_images/3e379e1d1b7ec8fec216ca7f05f5d34999fb1f398142f611fbc8c746dd7aea0e.png" />
-<img alt="../_images/0f6ddb0f624d2915b13c86a58f7affc6cb971973b49a1020d9dfcd99e2b3b0f0.png" src="../_images/0f6ddb0f624d2915b13c86a58f7affc6cb971973b49a1020d9dfcd99e2b3b0f0.png" />
-<img alt="../_images/a770fed7183e2f0230ac0a936f325261e0dc77b0f2205b82ccdd2b2f73f5de00.png" src="../_images/a770fed7183e2f0230ac0a936f325261e0dc77b0f2205b82ccdd2b2f73f5de00.png" />
-<img alt="../_images/9671e373be84d1f374f2bf40b7711f05ddd5da1faac3d8d8fa06497908168e84.png" src="../_images/9671e373be84d1f374f2bf40b7711f05ddd5da1faac3d8d8fa06497908168e84.png" />
-<img alt="../_images/7d959ef25ba8c84416e40d7a0b51973cf9cd5386069280043b7c018396d9a793.png" src="../_images/7d959ef25ba8c84416e40d7a0b51973cf9cd5386069280043b7c018396d9a793.png" />
-<img alt="../_images/99a5ee18c67513db46ba0e27a1d73091203424f1a3930fa9d4421e992db9dce9.png" src="../_images/99a5ee18c67513db46ba0e27a1d73091203424f1a3930fa9d4421e992db9dce9.png" />
-<img alt="../_images/cb2a290c9d8f5abc36fe45e35c7aa45b6dfd078b6d8ce0285b416df03bbb62fd.png" src="../_images/cb2a290c9d8f5abc36fe45e35c7aa45b6dfd078b6d8ce0285b416df03bbb62fd.png" />
-<img alt="../_images/e52d7478aa32fde61a10ab3c58d6f89899adbe48457d546b2d85aa405085f28a.png" src="../_images/e52d7478aa32fde61a10ab3c58d6f89899adbe48457d546b2d85aa405085f28a.png" />
+<img alt="../_images/76bb1e4bad5f353d144ea609e7558fd5a21d681b0520277a334306caf5b4fa28.png" src="../_images/76bb1e4bad5f353d144ea609e7558fd5a21d681b0520277a334306caf5b4fa28.png" />
+<img alt="../_images/8ed835db3f8c888c16e4e5b4fa2fdcf95eccdfefb3a8712a299032f56e47efd9.png" src="../_images/8ed835db3f8c888c16e4e5b4fa2fdcf95eccdfefb3a8712a299032f56e47efd9.png" />
+<img alt="../_images/953ecf7ab6d678005bee284d90b073948b4f66b2dcf03ef8d6b504459ee28916.png" src="../_images/953ecf7ab6d678005bee284d90b073948b4f66b2dcf03ef8d6b504459ee28916.png" />
+<img alt="../_images/eead2e87bc3753845aa69970554ed986c4555113348b0419b90c4fb0de835bbc.png" src="../_images/eead2e87bc3753845aa69970554ed986c4555113348b0419b90c4fb0de835bbc.png" />
+<img alt="../_images/50d34a3bc96d9a65a3943687efaefc3b51287798587bde928a0e82c23176ce66.png" src="../_images/50d34a3bc96d9a65a3943687efaefc3b51287798587bde928a0e82c23176ce66.png" />
+<img alt="../_images/3120c06d7dd94e3bcaea9683583478d11e0802bdf9dd1b14c1ac3822b137f195.png" src="../_images/3120c06d7dd94e3bcaea9683583478d11e0802bdf9dd1b14c1ac3822b137f195.png" />
+<img alt="../_images/808e8387960cefc8080d7fa2026b08bb945d3e8b6ae4cc62480d689c763766ea.png" src="../_images/808e8387960cefc8080d7fa2026b08bb945d3e8b6ae4cc62480d689c763766ea.png" />
+<img alt="../_images/18b232b9b86d095c7e1a6af67d49e72f5fd924d792f10b764cd7bd5f2d086488.png" src="../_images/18b232b9b86d095c7e1a6af67d49e72f5fd924d792f10b764cd7bd5f2d086488.png" />
+<img alt="../_images/87992ad72106d046a90fc7760dfc401f6115dea0ecbd118a25cc92631b9bd030.png" src="../_images/87992ad72106d046a90fc7760dfc401f6115dea0ecbd118a25cc92631b9bd030.png" />
+<img alt="../_images/c25dea35383632cf17935863c36c0142cd101f47dec88c111c9301d89c354022.png" src="../_images/c25dea35383632cf17935863c36c0142cd101f47dec88c111c9301d89c354022.png" />
 </div>
 </div>
 <p>Finally, we’ll plot the pseudo-progression scores (CPS) for these data.</p>
@@ -2261,7 +2264,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/2299a477bb8dd2efe40377d2638d276bf199559269e41fc6bd0b36aa7ffcd1fd.png" src="../_images/2299a477bb8dd2efe40377d2638d276bf199559269e41fc6bd0b36aa7ffcd1fd.png" />
+<img alt="../_images/1efbf5ccf2e0dace384488701e52d59a718cfa383cb517017e4f8cadb39e80a7.png" src="../_images/1efbf5ccf2e0dace384488701e52d59a718cfa383cb517017e4f8cadb39e80a7.png" />
 </div>
 </div>
 </section>
@@ -2282,7 +2285,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster.csv: 100%|██████████| 1.80k/1.80k [00:00&lt;00:00, 13.2kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster.csv: 100%|██████████| 1.80k/1.80k [00:00&lt;00:00, 18.1kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2354,7 +2357,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term_set.csv: 100%|██████████| 222/222 [00:00&lt;00:00, 2.90kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term_set.csv: 100%|██████████| 222/222 [00:00&lt;00:00, 5.33kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2423,7 +2426,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term.csv: 100%|██████████| 12.3k/12.3k [00:00&lt;00:00, 194kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_annotation_term.csv: 100%|██████████| 12.3k/12.3k [00:00&lt;00:00, 217kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2651,7 +2654,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_to_cluster_annotation_membership.csv: 100%|██████████| 12.4k/12.4k [00:00&lt;00:00, 180kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cluster_to_cluster_annotation_membership.csv: 100%|██████████| 12.4k/12.4k [00:00&lt;00:00, 156kMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -3037,7 +3040,7 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 42.1M/42.1M [00:02&lt;00:00, 20.0MMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 42.1M/42.1M [00:01&lt;00:00, 31.5MMB/s]  
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -3179,64 +3182,88 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
   </thead>
   <tbody>
     <tr>
-      <th>AGATGCTCACGTTCGG-1246_A02</th>
-      <td>AGATGCTCACGTTCGG</td>
-      <td>1246_A02</td>
-      <td>L8HX_220512_03_E10</td>
-      <td>1178955808</td>
-      <td>0.00</td>
-      <td>8592.0</td>
+      <th>GGACATAAGGTATTGC-1476_C06</th>
+      <td>GGACATAAGGTATTGC</td>
+      <td>1476_C06</td>
+      <td>L8XR_221027_02_G12</td>
+      <td>1225051615</td>
+      <td>0.046512</td>
+      <td>21947.0</td>
       <td>True</td>
-      <td>H20.33.017</td>
-      <td>AGATGCTCACGTTCGG-L8HX_220512_03_E10-1178955808</td>
+      <td>H20.33.015</td>
+      <td>GGACATAAGGTATTGC-L8XR_221027_02_G12-1225051615</td>
       <td>CaH-10X</td>
       <td>...</td>
-      <td>CS20260701_SUPR_35</td>
-      <td>Astro-Epen</td>
-      <td>Astrocyte</td>
-      <td>Astro_1</td>
-      <td>#9A7345</td>
-      <td>#665C47</td>
-      <td>#D1C9BA</td>
+      <td>CS20260701_SUPR_11</td>
+      <td>MGE</td>
+      <td>CN ST18 GABA</td>
+      <td>STR TAC3-PLPP4 GABA</td>
+      <td>#BBB24D</td>
+      <td>#5fd989</td>
+      <td>#21eef1</td>
+      <td>2</td>
       <td>4</td>
-      <td>9</td>
-      <td>35</td>
+      <td>11</td>
     </tr>
     <tr>
-      <th>GAGTTTGCAACCTATG-1190_B02</th>
-      <td>GAGTTTGCAACCTATG</td>
-      <td>1190_B02</td>
-      <td>L8HX_220407_03_B12</td>
-      <td>1173083445</td>
-      <td>0.04</td>
-      <td>46400.0</td>
+      <th>CATGCTCCACAGCTTA-1351_A01</th>
+      <td>CATGCTCCACAGCTTA</td>
+      <td>1351_A01</td>
+      <td>L8HX_220728_02_D05</td>
+      <td>1197133857</td>
+      <td>0.040000</td>
+      <td>55097.0</td>
       <td>True</td>
-      <td>H20.33.033</td>
-      <td>GAGTTTGCAACCTATG-L8HX_220407_03_B12-1173083445</td>
+      <td>H20.33.008</td>
+      <td>CATGCTCCACAGCTTA-L8HX_220728_02_D05-1197133857</td>
       <td>CaH-10X</td>
       <td>...</td>
-      <td>CS20260701_SUPR_36</td>
-      <td>Astro-Epen</td>
-      <td>Astrocyte</td>
-      <td>Astro_2</td>
-      <td>#9A7345</td>
-      <td>#665C47</td>
-      <td>#B2AA9C</td>
-      <td>4</td>
-      <td>9</td>
-      <td>36</td>
+      <td>CS20260701_SUPR_01</td>
+      <td>LGE</td>
+      <td>STR D1 MSN</td>
+      <td>STRd D1 Matrix MSN</td>
+      <td>#5B47C1</td>
+      <td>#1655f2</td>
+      <td>#1f77b4</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
     </tr>
     <tr>
-      <th>TGTGCGGCAGACAAAT-1257_C01</th>
-      <td>TGTGCGGCAGACAAAT</td>
-      <td>1257_C01</td>
-      <td>L8HX_220519_03_G02</td>
-      <td>1181938673</td>
-      <td>0.02</td>
-      <td>29270.0</td>
+      <th>GGACGTCAGTGGCCTC-1265_B04</th>
+      <td>GGACGTCAGTGGCCTC</td>
+      <td>1265_B04</td>
+      <td>L8HX_220526_02_G05</td>
+      <td>1184843180</td>
+      <td>0.060000</td>
+      <td>50443.0</td>
       <td>True</td>
-      <td>H20.33.018</td>
-      <td>TGTGCGGCAGACAAAT-L8HX_220519_03_G02-1181938673</td>
+      <td>H20.33.011</td>
+      <td>GGACGTCAGTGGCCTC-L8HX_220526_02_G05-1184843180</td>
+      <td>CaH-10X</td>
+      <td>...</td>
+      <td>CS20260701_SUPR_02</td>
+      <td>LGE</td>
+      <td>STR D1 MSN</td>
+      <td>STRd D1 Striosome MSN</td>
+      <td>#5B47C1</td>
+      <td>#1655f2</td>
+      <td>#d62728</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>TGATCTTGTTGGAGGT-1540_A01</th>
+      <td>TGATCTTGTTGGAGGT</td>
+      <td>1540_A01</td>
+      <td>L8HX_221215_03_G09</td>
+      <td>1237215011</td>
+      <td>0.010000</td>
+      <td>15276.0</td>
+      <td>True</td>
+      <td>H21.33.027</td>
+      <td>TGATCTTGTTGGAGGT-L8HX_221215_03_G09-1237215011</td>
       <td>CaH-10X</td>
       <td>...</td>
       <td>CS20260701_SUPR_04</td>
@@ -3251,52 +3278,28 @@ Number of unique dataset_label = 1 ['SEA-AD-CaH-10X']
       <td>4</td>
     </tr>
     <tr>
-      <th>GGTGAGCCAGGCATCT-1520_A04</th>
-      <td>GGTGAGCCAGGCATCT</td>
-      <td>1520_A04</td>
-      <td>L8XR_221201_02_E02</td>
-      <td>1233285481</td>
-      <td>0.00</td>
-      <td>604.0</td>
+      <th>GATGGAGGTATGTCCA-1246_A02</th>
+      <td>GATGGAGGTATGTCCA</td>
+      <td>1246_A02</td>
+      <td>L8HX_220512_03_E10</td>
+      <td>1178955808</td>
+      <td>0.800000</td>
+      <td>91663.0</td>
       <td>False</td>
-      <td>H20.33.012</td>
-      <td>GGTGAGCCAGGCATCT-L8XR_221201_02_E02-1233285481</td>
+      <td>H20.33.017</td>
+      <td>GATGGAGGTATGTCCA-L8HX_220512_03_E10-1178955808</td>
       <td>CaH-10X</td>
       <td>...</td>
-      <td>CS20260701_SUPR_60</td>
-      <td>Vascular</td>
-      <td>Endothelial</td>
-      <td>Endo_2</td>
-      <td>#BF6958</td>
-      <td>#8D6C62</td>
-      <td>#B09A93</td>
-      <td>7</td>
-      <td>14</td>
-      <td>60</td>
-    </tr>
-    <tr>
-      <th>AACAGGGGTGTCCTAA-1265_A04</th>
-      <td>AACAGGGGTGTCCTAA</td>
-      <td>1265_A04</td>
-      <td>L8HX_220526_02_B05</td>
-      <td>1184843179</td>
-      <td>0.02</td>
-      <td>19065.0</td>
-      <td>True</td>
-      <td>H20.33.040</td>
-      <td>AACAGGGGTGTCCTAA-L8HX_220526_02_B05-1184843179</td>
-      <td>CaH-10X</td>
-      <td>...</td>
-      <td>CS20260701_SUPR_07</td>
+      <td>CS20260701_SUPR_01</td>
       <td>LGE</td>
-      <td>STR D2 MSN</td>
-      <td>STRv D2 MSN</td>
+      <td>STR D1 MSN</td>
+      <td>STRd D1 Matrix MSN</td>
       <td>#5B47C1</td>
-      <td>#253c8c</td>
-      <td>#98df8a</td>
+      <td>#1655f2</td>
+      <td>#1f77b4</td>
       <td>1</td>
-      <td>2</td>
-      <td>7</td>
+      <td>1</td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
@@ -3404,8 +3407,8 @@ Number of unique donor_gender_color = 2 ['#565353', '#ADC4C3']
 Number of unique donor_gender_order = 2 [1, 2]
 Number of unique donor_race_color = 3 ['#19d79d', '#37c760', '#f7f184']
 Number of unique donor_race_order = 3 [53, 65, 125]
-Number of unique x = 870823 
-Number of unique y = 871363 
+Number of unique x = 868531 
+Number of unique y = 867012 
 Number of unique cluster_alias = 66 
 Number of unique label = 66 
 Number of unique Neighborhood = 8 ['Astro-Epen', 'CGE', 'Immune', 'LGE', 'LSX ', 'MGE', 'OPC-Oligo', 'Vascular']
@@ -3442,7 +3445,7 @@ Number of unique Supertype_order = 66
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c19d4b517785a33edf6574fc13b91049479a47e30525f899e220e9d05321bef9.png" src="../_images/c19d4b517785a33edf6574fc13b91049479a47e30525f899e220e9d05321bef9.png" />
+<img alt="../_images/ee456eba9ebf5c7eacd3499d80af9caa72174ce071df35e850d1ff6d93a97a87.png" src="../_images/ee456eba9ebf5c7eacd3499d80af9caa72174ce071df35e850d1ff6d93a97a87.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -3462,7 +3465,7 @@ Number of unique Supertype_order = 66
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/33577bf9c003915c0e631f5bf46962373557decba59bf959180df4ea2b234845.png" src="../_images/33577bf9c003915c0e631f5bf46962373557decba59bf959180df4ea2b234845.png" />
+<img alt="../_images/3cf6bf098fdebaacb5b3156376acea8efac35d0a24a03b7751e2e20e4bd90a13.png" src="../_images/3cf6bf098fdebaacb5b3156376acea8efac35d0a24a03b7751e2e20e4bd90a13.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -3480,7 +3483,7 @@ Number of unique Supertype_order = 66
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/470f11d9faf7b6ca42ecbb3118ccb72d140d957d401a86b97cc1eb1491f1d57f.png" src="../_images/470f11d9faf7b6ca42ecbb3118ccb72d140d957d401a86b97cc1eb1491f1d57f.png" />
+<img alt="../_images/d3a114f07098f6f10bc8e992ddca6842765e59f0efa1514de6b87624a1586f5a.png" src="../_images/d3a114f07098f6f10bc8e992ddca6842765e59f0efa1514de6b87624a1586f5a.png" />
 </div>
 </div>
 </section>
@@ -3889,6 +3892,7 @@ Number of unique Supertype_order = 66
 </div>
 </div>
 <p>In the next tutorial, we show how to access and use <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_10X_RNASeq.html">SEA-AD CaH gene expression data</a>. You can also investigate the SEA-AD Multiregion data and taxonomy <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_multiregion_clustering_analysis_and_annotation.html">here</a>.</p>
+<p>Caudate spatial transcriptomic data is also available. You can investigate the assignment of the spatial data the SEA-AD CaH taxonomy <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cach_spatial_sections_and_taxonomy.html">here</a> or check out the gene expression <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_spatial_genes.html">here</a></p>
 </section>
 </section>
 </section>

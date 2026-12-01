@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -634,18 +637,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261130/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261101/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20261101/manifest.json
-which is newer than the most recent manifest file you have previously been working with
 releases/20261130/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261130/manifest.json, run
-type.load_manifest('releases/20261130/manifest.json')
+which is newer than the most recent manifest file you have previously been working with
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261130/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -977,7 +980,7 @@ type.load_manifest('releases/20261130/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>marmoset_gene.csv: 100%|██████████| 2.61M/2.61M [00:00&lt;00:00, 3.15MMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>marmoset_gene.csv: 100%|██████████| 2.61M/2.61M [00:00&lt;00:00, 13.3MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1079,7 +1082,7 @@ type.load_manifest('releases/20261130/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 43.7M/43.7M [00:07&lt;00:00, 5.60MMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 43.7M/43.7M [00:01&lt;00:00, 27.0MMB/s]  
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1489,124 +1492,124 @@ type.load_manifest('releases/20261130/manifest.json')
   </thead>
   <tbody>
     <tr>
-      <th>TTACAGCAGCCTGATG-P0042_2</th>
-      <td>P0042_2</td>
-      <td>18368</td>
-      <td>5296</td>
-      <td>0.064197</td>
+      <th>TAGTTGTCATATTGAC-P0066_1</th>
+      <td>P0066_1</td>
+      <td>20451</td>
+      <td>5935</td>
+      <td>0.147442</td>
+      <td>CJ24.56.001</td>
+      <td>250114</td>
+      <td>1</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>cluster_1270</td>
+      <td>...</td>
+      <td>5.640892</td>
+      <td>0.00000</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>2.304608</td>
+      <td>0.679855</td>
+    </tr>
+    <tr>
+      <th>ACCACATAGTAGAGGC-P0043_1</th>
+      <td>P0043_1</td>
+      <td>20300</td>
+      <td>5786</td>
+      <td>0.048524</td>
       <td>CJ23.56.003</td>
       <td>240807</td>
       <td>1</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>cluster_37</td>
+      <td>cluster_705</td>
       <td>...</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>6.779851</td>
-      <td>8.577797</td>
       <td>0.000000</td>
+      <td>5.65137</td>
+      <td>6.636946</td>
       <td>0.0</td>
-      <td>0.00000</td>
       <td>0.0</td>
-      <td>-7.590099</td>
-      <td>18.316439</td>
+      <td>0.000000</td>
+      <td>6.636946</td>
+      <td>0.000000</td>
+      <td>-1.704018</td>
+      <td>8.579710</td>
     </tr>
     <tr>
-      <th>TATTTGCTCGCACACA-P0076_2</th>
-      <td>P0076_2</td>
-      <td>33623</td>
-      <td>6449</td>
-      <td>0.251674</td>
-      <td>CJ24.56.004</td>
-      <td>250529</td>
-      <td>0</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>cluster_54</td>
-      <td>...</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>5.918460</td>
-      <td>0.000000</td>
-      <td>8.358242</td>
-      <td>0.0</td>
-      <td>6.49545</td>
-      <td>0.0</td>
-      <td>5.548254</td>
-      <td>16.739714</td>
-    </tr>
-    <tr>
-      <th>GTGCTGATCGTGCTTC-P0019_3</th>
-      <td>P0019_3</td>
-      <td>11071</td>
-      <td>3819</td>
-      <td>0.070829</td>
+      <th>AGCCAGTGTTAAGCCA-P0042_1</th>
+      <td>P0042_1</td>
+      <td>12502</td>
+      <td>4436</td>
+      <td>0.299312</td>
       <td>CJ23.56.003</td>
-      <td>240110</td>
+      <td>240807</td>
+      <td>1</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>cluster_608</td>
+      <td>...</td>
+      <td>0.000000</td>
+      <td>0.00000</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>-2.205041</td>
+      <td>0.729523</td>
+    </tr>
+    <tr>
+      <th>CAAGGGAGTTTCCTCC-P0074_2</th>
+      <td>P0074_2</td>
+      <td>3947</td>
+      <td>2007</td>
+      <td>0.038646</td>
+      <td>CJ24.56.004</td>
+      <td>250114</td>
+      <td>1</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
+      <td>cluster_676</td>
+      <td>...</td>
+      <td>0.000000</td>
+      <td>0.00000</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>9.571887</td>
+      <td>0.000000</td>
+      <td>10.570939</td>
+      <td>9.181189</td>
+      <td>4.800777</td>
+    </tr>
+    <tr>
+      <th>AAGCTCCCAATAATCC-P0060_1</th>
+      <td>P0060_1</td>
+      <td>7599</td>
+      <td>3274</td>
+      <td>0.024663</td>
+      <td>CJ24.56.001</td>
+      <td>250114</td>
       <td>1</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
       <td>cluster_1741</td>
       <td>...</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>7.505034</td>
       <td>0.000000</td>
-      <td>0.000000</td>
-      <td>0.0</td>
       <td>0.00000</td>
-      <td>0.0</td>
-      <td>1.108928</td>
-      <td>-7.322788</td>
-    </tr>
-    <tr>
-      <th>GACCTAAGTCCTCCAA-P0024_1</th>
-      <td>P0024_1</td>
-      <td>3057</td>
-      <td>1588</td>
-      <td>0.125816</td>
-      <td>CJ23.56.003</td>
-      <td>240323</td>
-      <td>1</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>cluster_7</td>
-      <td>...</td>
+      <td>0.000000</td>
       <td>0.0</td>
       <td>0.0</td>
       <td>0.000000</td>
       <td>0.000000</td>
       <td>0.000000</td>
-      <td>0.0</td>
-      <td>0.00000</td>
-      <td>0.0</td>
-      <td>11.842602</td>
-      <td>11.607631</td>
-    </tr>
-    <tr>
-      <th>ATTGCAGGTGCTCCGT-P0052_2</th>
-      <td>P0052_2</td>
-      <td>9522</td>
-      <td>3654</td>
-      <td>0.052085</td>
-      <td>CJ24.56.001</td>
-      <td>241212</td>
-      <td>1</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>HMBA-Subcortex-10xMultiome-Marmoset</td>
-      <td>cluster_1689</td>
-      <td>...</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>8.304054</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>0.0</td>
-      <td>0.00000</td>
-      <td>0.0</td>
-      <td>3.154555</td>
-      <td>11.765785</td>
+      <td>1.083785</td>
+      <td>-7.182843</td>
     </tr>
   </tbody>
 </table>
@@ -1741,14 +1744,14 @@ type.load_manifest('releases/20261130/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/a6934fc8be2d2f4b2e1ae85652e5f4c1ad43d12e424725b186c5a05b9865ac71.png" src="../_images/a6934fc8be2d2f4b2e1ae85652e5f4c1ad43d12e424725b186c5a05b9865ac71.png" />
-<img alt="../_images/464ced525533c5d4dec5266f81fe6c0056ad821e1a14007e2dc3ad8e7a8dee39.png" src="../_images/464ced525533c5d4dec5266f81fe6c0056ad821e1a14007e2dc3ad8e7a8dee39.png" />
-<img alt="../_images/3b9954580b0fff5f36ecdbbcd8ab7722e5ba14d4c7540119bf3e434dd95f4db5.png" src="../_images/3b9954580b0fff5f36ecdbbcd8ab7722e5ba14d4c7540119bf3e434dd95f4db5.png" />
-<img alt="../_images/a3cf0a2d67b68e107d66b2dec8ebc1f1f99223de73dc937b03d0bd6d77c31ceb.png" src="../_images/a3cf0a2d67b68e107d66b2dec8ebc1f1f99223de73dc937b03d0bd6d77c31ceb.png" />
-<img alt="../_images/a5adabf3542bb1d10753b266953eec3a99e47055bce6d1d2eeed4f0f5aff769c.png" src="../_images/a5adabf3542bb1d10753b266953eec3a99e47055bce6d1d2eeed4f0f5aff769c.png" />
-<img alt="../_images/4180c7e18d3252c1ebf7ea0023395ec790dbf8f1f36876e60dc0803406047475.png" src="../_images/4180c7e18d3252c1ebf7ea0023395ec790dbf8f1f36876e60dc0803406047475.png" />
-<img alt="../_images/7fcfaf76b7ad1565fd887c929985a3bbe41a49b4de4adebf47f90136db461056.png" src="../_images/7fcfaf76b7ad1565fd887c929985a3bbe41a49b4de4adebf47f90136db461056.png" />
-<img alt="../_images/ae91ab98ba1b0aa7b69dba9325eaf4687145ea34399fa16b069222799047edaf.png" src="../_images/ae91ab98ba1b0aa7b69dba9325eaf4687145ea34399fa16b069222799047edaf.png" />
+<img alt="../_images/fd66209c82b5341f67030f43553b1eba559bfb4ad045f6d29892b1fc29d8b0f1.png" src="../_images/fd66209c82b5341f67030f43553b1eba559bfb4ad045f6d29892b1fc29d8b0f1.png" />
+<img alt="../_images/dd1f2e6316031a25a6b741b321dab8702eb32bff6bd1a5530bca5f0bffd1ac59.png" src="../_images/dd1f2e6316031a25a6b741b321dab8702eb32bff6bd1a5530bca5f0bffd1ac59.png" />
+<img alt="../_images/57cb9fb4db9b3829aaa2753f287feedc8f50b3e5349eeb6ecea75525721a1be9.png" src="../_images/57cb9fb4db9b3829aaa2753f287feedc8f50b3e5349eeb6ecea75525721a1be9.png" />
+<img alt="../_images/954cf525ae161301b123f4344c8dc49534399bcabd3b8495f2311be043e5f0f7.png" src="../_images/954cf525ae161301b123f4344c8dc49534399bcabd3b8495f2311be043e5f0f7.png" />
+<img alt="../_images/6efd835c2be6522186e524bb0fe2466b363141e111a3340a8b9c27eb198cd5e3.png" src="../_images/6efd835c2be6522186e524bb0fe2466b363141e111a3340a8b9c27eb198cd5e3.png" />
+<img alt="../_images/cd178a69682b49cfbe1dc89aa535ea0c081a7dfd2eb796b6afa643ca36e9df96.png" src="../_images/cd178a69682b49cfbe1dc89aa535ea0c081a7dfd2eb796b6afa643ca36e9df96.png" />
+<img alt="../_images/b4a1b7890a2b948df16dcc90aedf5a4fc7dffda916a1d3e3037c9e0cfa9e7457.png" src="../_images/b4a1b7890a2b948df16dcc90aedf5a4fc7dffda916a1d3e3037c9e0cfa9e7457.png" />
+<img alt="../_images/941f8dad5f6c60333741defc3fbeea950934ddfc4eb2ed4cc8f062aafc20e617.png" src="../_images/941f8dad5f6c60333741defc3fbeea950934ddfc4eb2ed4cc8f062aafc20e617.png" />
 </div>
 </div>
 <p>Also available is the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/hmba_subcortex_marmoset_clustering_analysis_and_annotation.html">HMBA-Subcortex taxonomy notebook</a>.</p>

@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -647,18 +650,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261130/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261101/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20261101/manifest.json
-which is newer than the most recent manifest file you have previously been working with
 releases/20261130/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261130/manifest.json, run
-type.load_manifest('releases/20261130/manifest.json')
+which is newer than the most recent manifest file you have previously been working with
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261130/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -701,9 +704,6 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 1.64G/1.64G [04:20&lt;00:00, 6.28MMB/s]   
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -880,9 +880,6 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 10.8k/10.8k [00:00&lt;00:00, 80.7kMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1087,23 +1084,20 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 <section id="spatial-coordinates">
 <h2>Spatial coordinates<a class="headerlink" href="#spatial-coordinates" title="Link to this heading">#</a></h2>
 <p>We load spatial coordinates for all cells. Each cell comes from a brain section that is a 10 µm slice from a coronal slab of a hemisected brain.</p>
-<p>In this tutorial, we use the rotated coordinate system. These are a transformation of [x, y] using a manual midline annotation to correctly orient each section (dorsal up; midline left); in millimeters (mm). These coordinates are for visualization purposes only and line up with the polygons provided with this dataset.</p>
-<p>Additional coordinate systems are available, including slab plane coordinates (where each hemisection is oriented &amp; aligned into its tissue slab in 2D), donor coordinates (registered to the donor’s 3D MRI space), and ccf coordinates (registered to 3D Common Coordinate Framework (CCF) MRI average template space). See <a class="reference external" href="https://github.com/AllenInstitute/abc_atlas_access/docs/supplemental_metadata_descriptions/hmba_bg_column_descriptions.csv">Metadata Descriptions</a> for details.</p>
+<p>In this tutorial, we use the slab plane coordinate system. These are coordinates that line up with the affine transform slab_plane coordinate in the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/hmba_bg_spatial_slabs_and_taxonomy.html">HMBA-BG Xenium Marmoset data</a>, where each hemisection is oriented &amp; aligned into its tissue slab in 2D. The units are in millimeters (mm). These coordinates are for visualization purposes only and line up with the polygons provided with this dataset.</p>
+<p>Additional coordinate systems are available, including rotated coordinates (coordinates using a manual midline annotation to correctly orient each section (dorsal up; midline left)), donor coordinates (registered to the donor’s 3D MRI space), and ccf coordinates (registered to 3D Common Coordinate Framework (CCF) MRI average template space). See <a class="reference external" href="https://github.com/AllenInstitute/abc_atlas_access/docs/supplemental_metadata_descriptions/hmba_bg_column_descriptions.csv">Metadata Descriptions</a> for details.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_rotated_coordinates</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_slab_plane_coordinates</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
     <span class="n">directory</span><span class="o">=</span><span class="s1">'HMBA-Subcortex-Xenium-Marmoset'</span><span class="p">,</span>
-    <span class="n">file_name</span><span class="o">=</span><span class="s1">'rotated_coordinates'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'slab_plane_coordinates'</span><span class="p">,</span>
     <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"cell_label"</span><span class="p">:</span> <span class="nb">str</span><span class="p">},</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'cell_label'</span><span class="p">)</span>
-<span class="n">cell_rotated_coordinates</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="n">cell_slab_plane_coordinates</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rotated_coordinates.csv: 100%|██████████| 392M/392M [00:58&lt;00:00, 6.64MMB/s]    
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1122,13 +1116,15 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>x_rotated_mm</th>
-      <th>y_rotated_mm</th>
-      <th>x_rotated_centered_mm</th>
-      <th>y_rotated_centered_mm</th>
+      <th>x_slab_pixel</th>
+      <th>y_slab_pixel</th>
+      <th>x_slab_mm</th>
+      <th>y_slab_mm</th>
+      <th>slab_plane_label</th>
     </tr>
     <tr>
       <th>cell_label</th>
+      <th></th>
       <th></th>
       <th></th>
       <th></th>
@@ -1138,38 +1134,43 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
   <tbody>
     <tr>
       <th>1382042951_aaondhbe-1-20250227</th>
-      <td>3.651601</td>
-      <td>-5.898891</td>
-      <td>8.477476</td>
-      <td>10.492991</td>
+      <td>1164.9144</td>
+      <td>560.79470</td>
+      <td>23.298290</td>
+      <td>11.215894</td>
+      <td>CJ23.56.004.CX.42.Plane.01</td>
     </tr>
     <tr>
       <th>1382042951_aaoneabm-1-20250227</th>
-      <td>3.508436</td>
-      <td>-6.098991</td>
-      <td>8.334310</td>
-      <td>10.292891</td>
+      <td>1156.6643</td>
+      <td>569.92020</td>
+      <td>23.133286</td>
+      <td>11.398406</td>
+      <td>CJ23.56.004.CX.42.Plane.01</td>
     </tr>
     <tr>
       <th>1382042951_aaonekin-1-20250227</th>
-      <td>3.555394</td>
-      <td>-6.015698</td>
-      <td>8.381268</td>
-      <td>10.376184</td>
+      <td>1159.4708</td>
+      <td>566.04974</td>
+      <td>23.189417</td>
+      <td>11.320995</td>
+      <td>CJ23.56.004.CX.42.Plane.01</td>
     </tr>
     <tr>
       <th>1382042951_aaoofhco-1-20250227</th>
-      <td>3.518584</td>
-      <td>-5.763877</td>
-      <td>8.344459</td>
-      <td>10.628005</td>
+      <td>1159.0750</td>
+      <td>553.33105</td>
+      <td>23.181501</td>
+      <td>11.066622</td>
+      <td>CJ23.56.004.CX.42.Plane.01</td>
     </tr>
     <tr>
       <th>1382042951_aaopgffc-1-20250227</th>
-      <td>3.536286</td>
-      <td>-5.793757</td>
-      <td>8.362161</td>
-      <td>10.598125</td>
+      <td>1159.7843</td>
+      <td>554.91610</td>
+      <td>23.195686</td>
+      <td>11.098323</td>
+      <td>CJ23.56.004.CX.42.Plane.01</td>
     </tr>
   </tbody>
 </table>
@@ -1179,11 +1180,11 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-    <span class="n">cell_rotated_coordinates</span><span class="p">[[</span><span class="s1">'x_rotated_mm'</span><span class="p">,</span> <span class="s1">'y_rotated_mm'</span><span class="p">]],</span> <span class="n">how</span><span class="o">=</span><span class="s1">'inner'</span>
+    <span class="n">cell_slab_plane_coordinates</span><span class="p">[[</span><span class="s1">'x_slab_mm'</span><span class="p">,</span> <span class="s1">'y_slab_mm'</span><span class="p">]],</span> <span class="n">how</span><span class="o">=</span><span class="s1">'inner'</span>
 <span class="p">)</span>
 
 <span class="c1"># clean up memory</span>
-<span class="k">del</span> <span class="n">cell_rotated_coordinates</span>
+<span class="k">del</span> <span class="n">cell_slab_plane_coordinates</span>
 </pre></div>
 </div>
 </div>
@@ -1205,9 +1206,6 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 4.85k/4.85k [00:00&lt;00:00, 68.2kMB/s]
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1458,9 +1456,6 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_anatomical_annotations.csv: 100%|██████████| 320M/320M [00:33&lt;00:00, 9.69MMB/s]    
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1632,12 +1627,12 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 
     <span class="k">if</span> <span class="s1">'x'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x'</span>
-    <span class="k">elif</span> <span class="s1">'x_rotated_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x_rotated_mm'</span>
+    <span class="k">elif</span> <span class="s1">'x_slab_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x_slab_mm'</span>
     <span class="k">if</span> <span class="s1">'y'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y'</span>
-    <span class="k">elif</span> <span class="s1">'y_rotated_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y_rotated_mm'</span>
+    <span class="k">elif</span> <span class="s1">'y_slab_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y_slab_mm'</span>
 
     <span class="k">if</span> <span class="n">fix_bounds</span><span class="p">:</span>
         <span class="n">x_min</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">x_col</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.8</span>
@@ -1674,6 +1669,7 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
             <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">)</span>
             <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span><span class="p">)</span>
         <span class="n">ylim</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylim</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
         <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
         
@@ -1729,14 +1725,14 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.05.geojson: 100%|██████████| 937/937 [00:00&lt;00:00, 17.4kMB/s]
-CJ23.56.004.CX.42.Plane.13.geojson: 100%|██████████| 1.07k/1.07k [00:00&lt;00:00, 19.0kMB/s]
-CJ23.56.004.CX.43.Plane.05.geojson: 100%|██████████| 1.12k/1.12k [00:00&lt;00:00, 21.4kMB/s]
-CJ23.56.004.CX.43.Plane.15.geojson: 100%|██████████| 1.44k/1.44k [00:00&lt;00:00, 34.0kMB/s]
-CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1.57k [00:00&lt;00:00, 22.8kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.05.geojson: 100%|██████████| 1.11k/1.11k [00:00&lt;00:00, 12.3kMB/s]
+CJ23.56.004.CX.42.Plane.13.geojson: 100%|██████████| 1.30k/1.30k [00:00&lt;00:00, 19.4kMB/s]
+CJ23.56.004.CX.43.Plane.05.geojson: 100%|██████████| 1.40k/1.40k [00:00&lt;00:00, 14.9kMB/s]
+CJ23.56.004.CX.43.Plane.15.geojson: 100%|██████████| 1.75k/1.75k [00:00&lt;00:00, 51.0kMB/s]
+CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1.89k [00:00&lt;00:00, 47.1kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/bac500f85c7ddbb570ea120a3a1d4a44ae59ab75bdb0e0eee98fd7504c8abf0d.png" src="../_images/bac500f85c7ddbb570ea120a3a1d4a44ae59ab75bdb0e0eee98fd7504c8abf0d.png" />
+<img alt="../_images/a0ad2444799ec2bce35b5a223a02d9c98c863db5a1aa17f7f7dc20dd85d06d20.png" src="../_images/a0ad2444799ec2bce35b5a223a02d9c98c863db5a1aa17f7f7dc20dd85d06d20.png" />
 </div>
 </div>
 </section>
@@ -1755,7 +1751,7 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 355M/355M [00:28&lt;00:00, 12.5MMB/s]   
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 355M/355M [00:15&lt;00:00, 23.5MMB/s]    
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2128,9 +2124,9 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/2add16ae18bb7f39959b055a9a677a69bf65da9313885bf1b6b3011a8a48d563.png" src="../_images/2add16ae18bb7f39959b055a9a677a69bf65da9313885bf1b6b3011a8a48d563.png" />
-<img alt="../_images/272847d5775b0db51c693c682b25f4d58712c55e06c0e47c4786379561efb647.png" src="../_images/272847d5775b0db51c693c682b25f4d58712c55e06c0e47c4786379561efb647.png" />
-<img alt="../_images/4675e4724a8eaf53e61257d4a556401b30151f374c4ecf7188d6e7c9fd5e5fb0.png" src="../_images/4675e4724a8eaf53e61257d4a556401b30151f374c4ecf7188d6e7c9fd5e5fb0.png" />
+<img alt="../_images/fc3ad82da9bc396a9a275d0e165268b14118a54d8853de7964cb11b98232b791.png" src="../_images/fc3ad82da9bc396a9a275d0e165268b14118a54d8853de7964cb11b98232b791.png" />
+<img alt="../_images/0ad403ca338a768fdb69c43318258071b7eb655f3a541907e30a0e00f3a899d1.png" src="../_images/0ad403ca338a768fdb69c43318258071b7eb655f3a541907e30a0e00f3a899d1.png" />
+<img alt="../_images/8dc4a22f35745f83c3cc5d31fa201268643c9bb922ed65dd564f73d3c0a4ffee.png" src="../_images/8dc4a22f35745f83c3cc5d31fa201268643c9bb922ed65dd564f73d3c0a4ffee.png" />
 </div>
 </div>
 </section>
@@ -2199,12 +2195,12 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 
     <span class="k">if</span> <span class="s1">'x'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x'</span>
-    <span class="k">elif</span> <span class="s1">'x_rotated_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x_rotated_mm'</span>
+    <span class="k">elif</span> <span class="s1">'x_slab_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x_slab_mm'</span>
     <span class="k">if</span> <span class="s1">'y'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y'</span>
-    <span class="k">elif</span> <span class="s1">'y_rotated_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y_rotated_mm'</span>
+    <span class="k">elif</span> <span class="s1">'y_slab_mm'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y_slab_mm'</span>
 
     <span class="k">if</span> <span class="n">fix_bounds</span><span class="p">:</span>
         <span class="n">x_min</span> <span class="o">=</span> <span class="n">slab_filtered</span><span class="p">[</span><span class="n">x_col</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
@@ -2312,31 +2308,31 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.22.geojson: 100%|██████████| 1.39k/1.39k [00:00&lt;00:00, 27.0kMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.22.geojson: 100%|██████████| 1.73k/1.73k [00:00&lt;00:00, 38.1kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/26655e36d4633515963c7648edbf94c9b6733fd23778066338926ce10ef60ede.png" src="../_images/26655e36d4633515963c7648edbf94c9b6733fd23778066338926ce10ef60ede.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.04.geojson: 100%|██████████| 1.58k/1.58k [00:00&lt;00:00, 17.7kMB/s]
+<img alt="../_images/36f59ae4fc84183da9aa537c60f290ae804aad78bc78d3e2b539df648ddd305b.png" src="../_images/36f59ae4fc84183da9aa537c60f290ae804aad78bc78d3e2b539df648ddd305b.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.04.geojson: 100%|██████████| 1.85k/1.85k [00:00&lt;00:00, 24.1kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/5d65168780eadb3ec3d9c959f33d6b0c5dc8dea636cc0d06be239e5a49f4b6ff.png" src="../_images/5d65168780eadb3ec3d9c959f33d6b0c5dc8dea636cc0d06be239e5a49f4b6ff.png" />
-<img alt="../_images/65837a2d84e242bf8d1a72c3a7801c98e7afdf580db847ba5464130f5912ae8a.png" src="../_images/65837a2d84e242bf8d1a72c3a7801c98e7afdf580db847ba5464130f5912ae8a.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.06.geojson: 100%|██████████| 1.43k/1.43k [00:00&lt;00:00, 31.9kMB/s]
+<img alt="../_images/3cd0ffb756b04f4094ea3744b6641a4c4d321fc661989667069cc38718a75648.png" src="../_images/3cd0ffb756b04f4094ea3744b6641a4c4d321fc661989667069cc38718a75648.png" />
+<img alt="../_images/e5174d9d30a36127a799b8ae2c34bb5a5b4b9b3da636bf3f5a2be3c8cc936270.png" src="../_images/e5174d9d30a36127a799b8ae2c34bb5a5b4b9b3da636bf3f5a2be3c8cc936270.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.06.geojson: 100%|██████████| 1.75k/1.75k [00:00&lt;00:00, 29.0kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/4b6de707d33aa11409c18280981fe3783858915e9e9f9cab07f82c2b7d173ded.png" src="../_images/4b6de707d33aa11409c18280981fe3783858915e9e9f9cab07f82c2b7d173ded.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.08.geojson: 100%|██████████| 1.41k/1.41k [00:00&lt;00:00, 22.8kMB/s]
+<img alt="../_images/bdc9142cbdb9efaa152d15baf6962e0184d229e5c297c19bad4a00571521aadb.png" src="../_images/bdc9142cbdb9efaa152d15baf6962e0184d229e5c297c19bad4a00571521aadb.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.08.geojson: 100%|██████████| 1.68k/1.68k [00:00&lt;00:00, 17.2kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/2e8cb3c2e416d2c5ec2b226ccf1e25469a0b3a82c073fd4b5f6a09080ad9e013.png" src="../_images/2e8cb3c2e416d2c5ec2b226ccf1e25469a0b3a82c073fd4b5f6a09080ad9e013.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.10.geojson: 100%|██████████| 1.06k/1.06k [00:00&lt;00:00, 21.8kMB/s]
+<img alt="../_images/d45a8827c2c0a28734ae95b14ecf8bb9759f5de5a070b011622e9e669671feec.png" src="../_images/d45a8827c2c0a28734ae95b14ecf8bb9759f5de5a070b011622e9e669671feec.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.10.geojson: 100%|██████████| 1.23k/1.23k [00:00&lt;00:00, 24.3kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/40c80a3f44474f60d73ae738fb68abbd488e9f527f38c035ab8b5ddf6e320aa1.png" src="../_images/40c80a3f44474f60d73ae738fb68abbd488e9f527f38c035ab8b5ddf6e320aa1.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.11.geojson: 100%|██████████| 1.08k/1.08k [00:00&lt;00:00, 19.6kMB/s]
+<img alt="../_images/7239d40fe8fd40621a9a20996af5194dc02f80461fe6e1a7826c572c792c2bb2.png" src="../_images/7239d40fe8fd40621a9a20996af5194dc02f80461fe6e1a7826c572c792c2bb2.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.11.geojson: 100%|██████████| 1.31k/1.31k [00:00&lt;00:00, 29.9kMB/s]
 </pre></div>
 </div>
-<img alt="../_images/814bb7705f8add68c1fc542788812aea15a7ed41250c3475d9c53b9ad81ce285.png" src="../_images/814bb7705f8add68c1fc542788812aea15a7ed41250c3475d9c53b9ad81ce285.png" />
+<img alt="../_images/a8483455628fc0854f0216b8b350db404fb210144011716cf83fe65927a4e101.png" src="../_images/a8483455628fc0854f0216b8b350db404fb210144011716cf83fe65927a4e101.png" />
 </div>
 </div>
 <p>We can also plot the cells colored by their Cluster level.</p>
@@ -2373,7 +2369,7 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/57ee11b5d0bc21f9c3ab9ac9ae3a1db76de2fe2e083e015e3c24873dd3a723ee.png" src="../_images/57ee11b5d0bc21f9c3ab9ac9ae3a1db76de2fe2e083e015e3c24873dd3a723ee.png" />
+<img alt="../_images/b6e2bac659ca0fbc151220b20de0f0b21bb4b88c8b281274435a3ddfda5e451c.png" src="../_images/b6e2bac659ca0fbc151220b20de0f0b21bb4b88c8b281274435a3ddfda5e451c.png" />
 </div>
 </div>
 </section>
@@ -2423,10 +2419,10 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.57k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/6f005a967eee20596aead8b3496ebb74387e5d5d47e61bb530487393c609da9c.png" src="../_images/6f005a967eee20596aead8b3496ebb74387e5d5d47e61bb530487393c609da9c.png" />
-<img alt="../_images/b4fb53fee56d44ed0e4035f635466e9bc8c9965893936b93f3d4d672d58c1e4b.png" src="../_images/b4fb53fee56d44ed0e4035f635466e9bc8c9965893936b93f3d4d672d58c1e4b.png" />
-<img alt="../_images/4ee6bba25932f9db7455c52d5fe0bbf5a1fb14e98faa6d54904780a197af6e87.png" src="../_images/4ee6bba25932f9db7455c52d5fe0bbf5a1fb14e98faa6d54904780a197af6e87.png" />
-<img alt="../_images/eb813b7bb603034caac47d22fac10b6bea45458d2ab0d3a3fe452a658b987331.png" src="../_images/eb813b7bb603034caac47d22fac10b6bea45458d2ab0d3a3fe452a658b987331.png" />
+<img alt="../_images/e3bfb8b9856fd9fe2e87b364adac7432f59803438eb3f5bf553f9424a964f5f2.png" src="../_images/e3bfb8b9856fd9fe2e87b364adac7432f59803438eb3f5bf553f9424a964f5f2.png" />
+<img alt="../_images/26d6605837599d057c8e132ae4426205745968069f09dcce6f6f53d4b4fe8fd8.png" src="../_images/26d6605837599d057c8e132ae4426205745968069f09dcce6f6f53d4b4fe8fd8.png" />
+<img alt="../_images/1e59ed2de8b6cb39f3eab0ab280db6517ddf041973daa5eccb56619950438a6d.png" src="../_images/1e59ed2de8b6cb39f3eab0ab280db6517ddf041973daa5eccb56619950438a6d.png" />
+<img alt="../_images/9cb5df9c7413c02f46d50e007ae908f098faaf0d2229576793548815b6eb08b8.png" src="../_images/9cb5df9c7413c02f46d50e007ae908f098faaf0d2229576793548815b6eb08b8.png" />
 </div>
 </div>
 <p>In the next tutorial, we will explore <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/hmba_subcortex_marmoset_spatial_genes.html">gene expression patterns across these spatial transcriptomics datasets</a>.</p>

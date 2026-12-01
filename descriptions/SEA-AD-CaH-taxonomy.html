@@ -291,6 +291,7 @@
 <li class="toctree-l2"><a class="reference internal" href="SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -370,6 +371,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../notebooks/sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -581,7 +584,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="sea-ad-caudate-nucleus-taxonomy">
 <h1>SEA-AD - Caudate Nucleus taxonomy<a class="headerlink" href="#sea-ad-caudate-nucleus-taxonomy" title="Link to this heading">#</a></h1>
 <p>The caudate nucleus (Ca) is a “C”-shaped subcortical structure that pairs with the putamen to form the striatum, a component of the basal ganglia. Beyond its role in motor control, the caudate participates in cognitive processes such as procedural memory and associative learning, and it is implicated in several neurodegenerative diseases, including Parkinson’s, Huntington’s, and Alzheimer’s. In Alzheimer’s specifically, the presence of amyloid-<span class="math notranslate nohighlight">\(\beta\)</span> plaques in the head of the caudate partly defines Thal stage III. Here we introduce the SEA-AD Caudate Head Atlas, a cellular-resolution view of Alzheimer’s disease pathology in the caudate head of human donors.</p>
-<p>This dataset comprises ~800,000 single cells from a 42-donor subset of the original 84-donor SEA-AD cohort, selected to minimize comorbidities with other known brain diseases. Disease progression is quantified with a continuous pseudo-progression score (<code class="docutils literal notranslate"><span class="pre">CPS</span></code>), derived from a biophysical model of disease progression fit to quantitative neuropathology from the region. Standard staging measures are also included: overall AD neuropathologic change (<code class="docutils literal notranslate"><span class="pre">ADNC</span></code>), <code class="docutils literal notranslate"><span class="pre">Braak</span></code>, and <code class="docutils literal notranslate"><span class="pre">Thal</span></code>. To annotate the data, we integrated two references — the Human and Mammalian Brain Atlas (HMBA) of the basal ganglia and the SEA-AD middle temporal gyrus (MTG) atlas — merging overlapping classes into the SEA-AD taxonomy. Quality control was performed after integration: for each cluster, thresholds were set on standard metrics including <code class="docutils literal notranslate"><span class="pre">Genes</span> <span class="pre">Detected</span></code>, <code class="docutils literal notranslate"><span class="pre">Doublet</span> <span class="pre">score</span></code>, and <code class="docutils literal notranslate"><span class="pre">Fraction</span> <span class="pre">mitochondrial</span> <span class="pre">UMIs</span></code>.</p>
+<p>This dataset comprises ~700,000 nuclei across 41 donors, a subset of the original 84-donor SEA-AD cohort, selected to minimize comorbidities with other known brain diseases. Disease progression is quantified with a continuous pseudo-progression score (<code class="docutils literal notranslate"><span class="pre">CPS</span></code>), derived from a biophysical model of disease progression fit to quantitative neuropathology from the region. Standard staging measures are also included: overall AD neuropathologic change (<code class="docutils literal notranslate"><span class="pre">ADNC</span></code>), <code class="docutils literal notranslate"><span class="pre">Braak</span></code>, and <code class="docutils literal notranslate"><span class="pre">Thal</span></code>. To annotate the data, we integrated two references — the Human and Mammalian Brain Atlas (HMBA) of the basal ganglia and the SEA-AD middle temporal gyrus (MTG) atlas — merging overlapping classes into the SEA-AD taxonomy. Quality control was performed after integration: for each cluster, thresholds were set on standard metrics including <code class="docutils literal notranslate"><span class="pre">Genes</span> <span class="pre">Detected</span></code>, <code class="docutils literal notranslate"><span class="pre">Doublet</span> <span class="pre">score</span></code>, and <code class="docutils literal notranslate"><span class="pre">Fraction</span> <span class="pre">mitochondrial</span> <span class="pre">UMIs</span></code>.</p>
 <p>The notebooks presented here demonstrate how to access and visualize taxonomy annotations, cell type metadata, donor information, brain region annotations, and AD-associated cellular changes from the SEA-AD CaH dataset. These examples focus on precomputed metadata accessible through the Allen Brain Cell Atlas Access package. Additional data, including links to raw sequencing, spatial transcriptomic, and neuropathology data, are available at <a class="reference external" href="https://brain-map.org/consortia/sea-ad">SEA-AD.org</a>.</p>
 <p>All associated metadata is publicly available as an AWS Public Dataset hosted on Amazon S3 and through the Allen Brain Cell Atlass Access (abc_atlas_access) package.</p>
 <p>The associated metadata is hosted on AWS S3 bucket as a AWS Public Dataset:</p>
@@ -594,8 +597,12 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Cell taxonomy metadata</p></td>
-<td><p><a class="reference external" href="https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/index.html#metadata/SEA-AD-CaH-taxonomy/20260711/">s3://allen-brain-cell-atlas/metadata/SEA-AD-CaH-taxonomy/20260711/</a></p></td>
+<td><p><a class="reference external" href="https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/index.html#metadata/SEA-AD-CaH-taxonomy/20261201/">s3://allen-brain-cell-atlas/metadata/SEA-AD-CaH-taxonomy/20261201/</a></p></td>
 <td><p>79.3 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p>ß</p></td>
+<td><p></p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
@@ -605,6 +612,8 @@
 <ul class="simple">
 <li><p>Approximately 800 thousand single nuclei from the Human Caudate.
 (<a class="reference internal" href="SEA-AD-CaH-10X.html"><span class="std std-doc">SEA-AD-CaH-10X</span></a>)</p></li>
+<li><p>1.5 Million spatial transcriptomes in the Human Caudate
+(<a class="reference internal" href="SEA-AD-CaH-spatial.html"><span class="std std-doc">SEA-AD-CaH-spatial</span></a>)</p></li>
 <li><p>Taxonomy derived from from the the SEA-AD Multiregion datasetCaudate Nucleus
 (<a class="reference internal" href="SEA-AD-Multiregion-taxonomy.html"><span class="std std-doc">SEA-AD-Multiregion-taxonomy</span></a>)</p></li>
 <li><p>Approximately 8 million single nuclei from 84 donors across 10 brain regions.
@@ -621,6 +630,10 @@ Learn about the SEA-AD - Caudate Nucleus integrated taxonomy derived from 10X
 gene expression.</p></li>
 <li><p><a class="reference internal" href="../notebooks/sea-ad_cah_10X_RNASeq.html"><span class="std std-doc"><strong>SEA-AD - Caudate Nucleus gene expression</strong></span></a>:
 Learn about gene expression across the SEA-AD - Caudate Nucleus data.</p></li>
+<li><p><a class="reference internal" href="../notebooks/sea-ad_cah_spatial_sections_and_taxonomy.html"><span class="std std-doc"><strong>SEA-AD - Caudate Nucleus Spatial Transcriptomic Cluster analysis and annotation</strong></span></a>:
+Learn about the SEA-AD - Caudate Nucleus spatial dataset and how it maps onto the integrated taxonomy derived from the 10X gene expression.</p></li>
+<li><p><a class="reference internal" href="../notebooks/sea-ad_cah_spatial_genes.html"><span class="std std-doc"><strong>SEA-AD - Caudate Nucleus Spatial Transcriptomic gene expression</strong></span></a>:
+Learn about sptial gene expression across the SEA-AD - Caudate Nucleus data.</p></li>
 <li><p><a class="reference internal" href="../notebooks/sea-ad_multiregion_clustering_analysis_and_annotation.html"><span class="std std-doc"><strong>SEA-AD - Multiregion Cluster analysis and annotation</strong></span></a>:
 Learn about the SEA-AD - Multiregion integrated taxonomy derived from 10X
 gene expression.</p></li>

@@ -65,7 +65,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Resource Pages" href="../docs/README.html" />
+    <link rel="next" title="SEA-AD CaH spatial transcriptomic coordinates and annotation" href="sea-ad_cah_spatial_sections_and_taxonomy.html" />
     <link rel="prev" title="SEA-AD CaH snRNASeq analysis: clustering and annotations" href="sea-ad_cah_clustering_analysis_and_annotation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -293,6 +293,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -372,6 +373,8 @@
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_sections_and_taxonomy.html">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
 </ul>
 </details></li>
 </ul>
@@ -620,9 +623,9 @@
 <p><strong>Change the download_base variable to where you would like to download the data to your system or a location where a cache is already available.</strong></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download_base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../../data/abc_atlas/'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download_base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../../data/abc_atlas'</span><span class="p">)</span>
 <span class="n">abc_cache</span> <span class="o">=</span> <span class="n">AbcProjectCache</span><span class="o">.</span><span class="n">from_cache_dir</span><span class="p">(</span>
-   <span class="n">download_base</span>
+    <span class="n">cache_dir</span><span class="o">=</span><span class="n">download_base</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">abc_cache</span><span class="o">.</span><span class="n">current_manifest</span>
@@ -630,18 +633,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261031/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20260711/manifest.json -- instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
   warnings.warn(msg, UserWarning)
 /Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20260711/manifest.json
+releases/20261130/manifest.json
 which is newer than the most recent manifest file you have previously been working with
-releases/20261031/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261031/manifest.json, run
-type.load_manifest('releases/20261031/manifest.json')
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
   warnings.warn(msg, OutdatedManifestWarning)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261031/manifest.json'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
 </div>
@@ -976,7 +979,7 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 1.74M/1.74M [00:00&lt;00:00, 2.78MMB/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gene.csv: 100%|██████████| 1.74M/1.74M [00:00&lt;00:00, 9.32MMB/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1049,7 +1052,6 @@ type.load_manifest('releases/20261031/manifest.json')
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gene_names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'APOE'</span><span class="p">,</span> <span class="s1">'DRD1'</span><span class="p">,</span> <span class="s1">'DRD2'</span><span class="p">,</span> <span class="s1">'AQP4'</span><span class="p">,</span> <span class="s1">'FLT1'</span><span class="p">,</span> <span class="s1">'MME'</span><span class="p">,</span> <span class="s1">'RELN'</span><span class="p">,</span> <span class="s1">'LRP8'</span><span class="p">]</span>
-
 <span class="sd">"""</span>
 <span class="sd">gene_data = get_gene_data(</span>
 <span class="sd">    abc_atlas_cache=abc_cache,</span>
@@ -1078,7 +1080,7 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 63.9M/63.9M [00:04&lt;00:00, 14.9MMB/s]  
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>example_gene_expression.csv: 100%|██████████| 63.9M/63.9M [00:01&lt;00:00, 36.5MMB/s]  
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -1401,28 +1403,28 @@ type.load_manifest('releases/20261031/manifest.json')
   <tbody>
     <tr>
       <th>AAACCCAAGAATCTAG-1336_B04</th>
-      <td>13.205919</td>
-      <td>4.357159</td>
+      <td>8.803166</td>
+      <td>4.207863</td>
     </tr>
     <tr>
       <th>AAACCCAAGCACAAAT-1336_B04</th>
-      <td>13.403980</td>
-      <td>2.630821</td>
+      <td>-9.733082</td>
+      <td>-6.134886</td>
     </tr>
     <tr>
       <th>AAACCCAAGGGACTGT-1336_B04</th>
-      <td>10.594164</td>
-      <td>1.961733</td>
+      <td>-0.594660</td>
+      <td>-0.986965</td>
     </tr>
     <tr>
       <th>AAACCCACAATTTCCT-1336_B04</th>
-      <td>6.760588</td>
-      <td>0.988031</td>
+      <td>-5.920165</td>
+      <td>4.691078</td>
     </tr>
     <tr>
       <th>AAACCCACAGCAATTC-1336_B04</th>
-      <td>4.390634</td>
-      <td>3.214746</td>
+      <td>1.543822</td>
+      <td>-3.450692</td>
     </tr>
   </tbody>
 </table>
@@ -1507,124 +1509,124 @@ type.load_manifest('releases/20261031/manifest.json')
   </thead>
   <tbody>
     <tr>
-      <th>ACGGTACGTGATGAGG-1485_A05</th>
-      <td>ACGGTACGTGATGAGG</td>
-      <td>1485_A05</td>
-      <td>L8XR_221103_02_E02</td>
-      <td>1228181629</td>
-      <td>0.00000</td>
-      <td>4651.0</td>
+      <th>ACACGGACACAATACT-1476_C06</th>
+      <td>ACACGGACACAATACT</td>
+      <td>1476_C06</td>
+      <td>L8XR_221027_02_G12</td>
+      <td>1225051615</td>
+      <td>0.093023</td>
+      <td>49612.0</td>
       <td>True</td>
-      <td>H20.33.027</td>
-      <td>ACGGTACGTGATGAGG-L8XR_221103_02_E02-1228181629</td>
+      <td>H20.33.015</td>
+      <td>ACACGGACACAATACT-L8XR_221027_02_G12-1225051615</td>
+      <td>CaH-10X</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>8.921109</td>
+      <td>0.000000</td>
+      <td>7.150711</td>
+      <td>8.979883</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>7.238990</td>
+      <td>9.490080</td>
+    </tr>
+    <tr>
+      <th>GTCGAATTCTCCGCAT-1235_A01</th>
+      <td>GTCGAATTCTCCGCAT</td>
+      <td>1235_A01</td>
+      <td>L8HX_220505_03_A07</td>
+      <td>1177377384</td>
+      <td>0.010000</td>
+      <td>71648.0</td>
+      <td>True</td>
+      <td>H21.33.002</td>
+      <td>GTCGAATTCTCCGCAT-L8HX_220505_03_A07-1177377384</td>
+      <td>CaH-10X</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>9.231596</td>
+      <td>6.145384</td>
+      <td>7.617649</td>
+      <td>4.853709</td>
+      <td>0.0</td>
+      <td>4.853709</td>
+      <td>0.000000</td>
+      <td>-9.300481</td>
+      <td>-4.785081</td>
+    </tr>
+    <tr>
+      <th>TCTAGCCTCAATGTCA-1520_A04</th>
+      <td>TCTAGCCTCAATGTCA</td>
+      <td>1520_A04</td>
+      <td>L8XR_221201_02_E02</td>
+      <td>1233285481</td>
+      <td>0.010000</td>
+      <td>1699.0</td>
+      <td>False</td>
+      <td>H20.33.012</td>
+      <td>TCTAGCCTCAATGTCA-L8XR_221201_02_E02-1233285481</td>
       <td>CaH-10X</td>
       <td>...</td>
       <td>0.0</td>
       <td>0.000000</td>
       <td>0.000000</td>
-      <td>7.754938</td>
+      <td>0.000000</td>
       <td>0.000000</td>
       <td>0.0</td>
-      <td>0.0</td>
       <td>0.000000</td>
-      <td>6.039389</td>
-      <td>-2.312134</td>
+      <td>0.000000</td>
+      <td>0.055228</td>
+      <td>2.367881</td>
     </tr>
     <tr>
-      <th>GGAGGATAGCTTTCCC-1225_B02</th>
-      <td>GGAGGATAGCTTTCCC</td>
-      <td>1225_B02</td>
-      <td>L8HX_220428_03_C12</td>
-      <td>1176659186</td>
-      <td>0.14000</td>
-      <td>51682.0</td>
+      <th>CGAGTTAGTACCGGCT-1300_A02</th>
+      <td>CGAGTTAGTACCGGCT</td>
+      <td>1300_A02</td>
+      <td>L8HX_220616_03_H12</td>
+      <td>1189466154</td>
+      <td>0.000000</td>
+      <td>6062.0</td>
       <td>True</td>
       <td>H21.33.032</td>
-      <td>GGAGGATAGCTTTCCC-L8HX_220428_03_C12-1176659186</td>
-      <td>CaH-10X</td>
-      <td>...</td>
-      <td>0.0</td>
-      <td>8.448256</td>
-      <td>6.292715</td>
-      <td>8.086865</td>
-      <td>5.311001</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>4.346893</td>
-      <td>-8.732149</td>
-      <td>1.755468</td>
-    </tr>
-    <tr>
-      <th>TTCGGTCCAATGTGGG-1212_B02</th>
-      <td>TTCGGTCCAATGTGGG</td>
-      <td>1212_B02</td>
-      <td>L8HX_220421_03_G12</td>
-      <td>1174082308</td>
-      <td>0.00000</td>
-      <td>648.0</td>
-      <td>False</td>
-      <td>H20.33.028</td>
-      <td>TTCGGTCCAATGTGGG-L8HX_220421_03_G12-1174082308</td>
+      <td>CGAGTTAGTACCGGCT-L8HX_220616_03_H12-1189466154</td>
       <td>CaH-10X</td>
       <td>...</td>
       <td>0.0</td>
       <td>0.000000</td>
       <td>0.000000</td>
-      <td>0.000000</td>
+      <td>7.374710</td>
       <td>0.000000</td>
       <td>0.0</td>
-      <td>0.0</td>
       <td>0.000000</td>
-      <td>5.938065</td>
-      <td>5.434100</td>
+      <td>9.368175</td>
+      <td>-12.961540</td>
+      <td>7.531311</td>
     </tr>
     <tr>
-      <th>ACATAGCTCTAACCTT-1476_B06</th>
-      <td>ACATAGCTCTAACCTT</td>
-      <td>1476_B06</td>
-      <td>L8XR_221027_02_F12</td>
-      <td>1225051614</td>
-      <td>0.04000</td>
-      <td>15920.0</td>
+      <th>CCTGCATGTCGATTAC-1235_A02</th>
+      <td>CCTGCATGTCGATTAC</td>
+      <td>1235_A02</td>
+      <td>L8HX_220505_03_D07</td>
+      <td>1177380821</td>
+      <td>0.010000</td>
+      <td>60082.0</td>
       <td>True</td>
-      <td>H20.33.017</td>
-      <td>ACATAGCTCTAACCTT-L8XR_221027_02_F12-1225051614</td>
+      <td>H20.33.015</td>
+      <td>CCTGCATGTCGATTAC-L8HX_220505_03_D07-1177380821</td>
       <td>CaH-10X</td>
       <td>...</td>
       <td>0.0</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>0.000000</td>
-      <td>0.0</td>
-      <td>0.0</td>
-      <td>0.000000</td>
-      <td>-14.170057</td>
-      <td>1.859760</td>
-    </tr>
-    <tr>
-      <th>TCATTGTTCTTCAATC-1804_B06</th>
-      <td>TCATTGTTCTTCAATC</td>
-      <td>1804_B06</td>
-      <td>L8XR_230810_01_B09</td>
-      <td>1297444601</td>
-      <td>0.04878</td>
-      <td>53898.0</td>
-      <td>True</td>
-      <td>H20.33.016</td>
-      <td>TCATTGTTCTTCAATC-L8XR_230810_01_B09-1297444601</td>
-      <td>CaH-10X</td>
-      <td>...</td>
-      <td>0.0</td>
-      <td>8.740563</td>
-      <td>6.232934</td>
-      <td>7.223311</td>
+      <td>9.229254</td>
+      <td>6.396084</td>
+      <td>7.649091</td>
       <td>0.000000</td>
       <td>0.0</td>
-      <td>0.0</td>
       <td>0.000000</td>
-      <td>5.050810</td>
-      <td>-4.252055</td>
+      <td>0.000000</td>
+      <td>-7.784830</td>
+      <td>0.450970</td>
     </tr>
   </tbody>
 </table>
@@ -1759,17 +1761,18 @@ type.load_manifest('releases/20261031/manifest.json')
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c3927cfc5f62dd04a4e8746cf973cc4256a338308b2cf8faa6efca0a1d8b0bc3.png" src="../_images/c3927cfc5f62dd04a4e8746cf973cc4256a338308b2cf8faa6efca0a1d8b0bc3.png" />
-<img alt="../_images/37a9d2a3c8050688b1bc3c47fb28f825d3fe5de43cd22bf32818966b1bbd5673.png" src="../_images/37a9d2a3c8050688b1bc3c47fb28f825d3fe5de43cd22bf32818966b1bbd5673.png" />
-<img alt="../_images/2dbb810f2327266c232835f44cab17f29383e6393f4d4b9225a3050f481453ae.png" src="../_images/2dbb810f2327266c232835f44cab17f29383e6393f4d4b9225a3050f481453ae.png" />
-<img alt="../_images/b1970a922bfe8c6dba3aba2b0985704b9ff6a3006c03aeb174149006c8072998.png" src="../_images/b1970a922bfe8c6dba3aba2b0985704b9ff6a3006c03aeb174149006c8072998.png" />
-<img alt="../_images/ccff7cf0f3291f3d5a7494e909ab82921151d97259d0e0ea6ba4da3ddf9582b1.png" src="../_images/ccff7cf0f3291f3d5a7494e909ab82921151d97259d0e0ea6ba4da3ddf9582b1.png" />
-<img alt="../_images/2afc103fd44095458820ddb14d48bae510f47729120cd5cef84e172300372d0c.png" src="../_images/2afc103fd44095458820ddb14d48bae510f47729120cd5cef84e172300372d0c.png" />
-<img alt="../_images/36a3118dd8e683adb7ee5e5ef0ea2ebd3180203b1d24e6c35f349592af0c7f40.png" src="../_images/36a3118dd8e683adb7ee5e5ef0ea2ebd3180203b1d24e6c35f349592af0c7f40.png" />
-<img alt="../_images/5fe7a633f3f638b2c1eed1c0686b15216d5099f283201f0fad5d12e1f91509d4.png" src="../_images/5fe7a633f3f638b2c1eed1c0686b15216d5099f283201f0fad5d12e1f91509d4.png" />
+<img alt="../_images/8920fd1ac935257661aea9f75b8d3e71bdad1507291f27a184094b46d1f25a1e.png" src="../_images/8920fd1ac935257661aea9f75b8d3e71bdad1507291f27a184094b46d1f25a1e.png" />
+<img alt="../_images/cc0d9c269b408cb98e3857ed1480ab724269c9772b7e2245b5cb454f2ba46acd.png" src="../_images/cc0d9c269b408cb98e3857ed1480ab724269c9772b7e2245b5cb454f2ba46acd.png" />
+<img alt="../_images/d61b0002e62899483191cfd7565979b4fba5ee2b054a21b08e665ea6b800a9c3.png" src="../_images/d61b0002e62899483191cfd7565979b4fba5ee2b054a21b08e665ea6b800a9c3.png" />
+<img alt="../_images/860d99b25a595269de8c0ccf6e3d9bdc1541545db22463f010164523461e4f5a.png" src="../_images/860d99b25a595269de8c0ccf6e3d9bdc1541545db22463f010164523461e4f5a.png" />
+<img alt="../_images/4cac5f02e1515ec8070c082614706cc6c9539e6b305ba0301854a9ad5e141d35.png" src="../_images/4cac5f02e1515ec8070c082614706cc6c9539e6b305ba0301854a9ad5e141d35.png" />
+<img alt="../_images/b2ac04de5238e2f56304c78838f84518cf566b9ae06867db3155834a7c90a284.png" src="../_images/b2ac04de5238e2f56304c78838f84518cf566b9ae06867db3155834a7c90a284.png" />
+<img alt="../_images/621c6cbf8283699b084252801d7e2129bf7727b472344dfe4277428937da4748.png" src="../_images/621c6cbf8283699b084252801d7e2129bf7727b472344dfe4277428937da4748.png" />
+<img alt="../_images/49868c7969073b07ff878830453aff7260b20217b67105aa1ee12d98bc08721b.png" src="../_images/49868c7969073b07ff878830453aff7260b20217b67105aa1ee12d98bc08721b.png" />
 </div>
 </div>
 <p>Also available is the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH taxonomy notebook</a>. You can also investigate the SEA-AD Multiregion data and taxonomy <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_multiregion_clustering_analysis_and_annotation.html">here</a>.</p>
+<p>Caudate spatial transcriptomic data is also available. You can investigate the assignment of the spatial data the SEA-AD CaH taxonomy <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cach_spatial_sections_and_taxonomy.html">here</a> or check out the gene expression <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_spatial_genes.html">here</a></p>
 </section>
 </section>
 
@@ -1813,11 +1816,11 @@ type.load_manifest('releases/20261031/manifest.json')
       </div>
     </a>
     <a class="right-next"
-       href="../docs/README.html"
+       href="sea-ad_cah_spatial_sections_and_taxonomy.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Resource Pages</p>
+        <p class="prev-next-title">SEA-AD CaH spatial transcriptomic coordinates and annotation</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

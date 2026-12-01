@@ -1,0 +1,2588 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SEA-AD CaH spatial transcriptomic coordinates and annotation &#8212; Allen Brain Cell Atlas - Data Access</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/simple_style.css?v=3aaed5dc" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/sea-ad_cah_spatial_sections_and_taxonomy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SEA-AD CaH spatial transcriptomics gene expression" href="sea-ad_cah_spatial_genes.html" />
+    <link rel="prev" title="SEA-AD CaH: 10X gene expression" href="sea-ad_cah_10X_RNASeq.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/allen_logo.png" class="logo__image only-light" alt="Allen Brain Cell Atlas - Data Access - Home"/>
+    <img src="../_static/allen_logo.png" class="logo__image only-dark pst-js-only" alt="Allen Brain Cell Atlas - Data Access - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Allen Brain Cell Atlas - Data Access
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">INTRODUCTION</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="general_accessing_10x_snRNASeq_tutorial.html">Accessing 10x RNA-seq gene expression data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="abc_atlas_selection_example.html">Using cells selected in the ABC Atlas with Gene Expression data.</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">DATA</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/WMB_dataset.html">Mouse whole-brain transcriptomic cell type atlas (Hongkui Zeng)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-10Xv2.html">Whole mouse brain 10Xv2 single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-10Xv3.html">Whole mouse brain 10Xv3 single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-10XMulti.html">Whole mouse brain 10XMulti single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-10X.html">Clustering analysis of whole adult mouse brain 10X single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-taxonomy.html">Whole adult mouse brain taxonomy of cell types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/MERFISH-C57BL6J-638850.html">MERFISH spatial transcriptomics dataset of a single adult mouse brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/MERFISH-C57BL6J-638850-imputed.html">Imputed MERFISH spatial transcriptomics of a single adult mouse brain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WMB-neighborhoods.html">Cluster groups and neighborhood specific UMAP embeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Allen-CCF-2020.html">Allen Mouse Common Coordinate Framework (2020 version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/MERFISH-C57BL6J-638850-CCF.html">MERFISH CCF mapped coordinates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Zeng_Aging_Mouse_dataset.html">Aging Mouse dataset (Hongkui Zeng)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zeng_Aging_Mouse_10Xv3.html">Zeng Aging Mouse 10Xv3 single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zeng_Aging_Mouse_taxonomy.html">Zeng Aging Mouse clustering and mapping to the WMB taxonomy of cell types</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Zhuang_dataset.html">A molecularly defined and spatially resolved cell atlas of the whole mouse brain (Xiaowei Zhuang)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zhuang-ABCA-1.html">MERFISH spatial transcriptomics dataset of a single adult mouse brain (Zhuang-ABCA-1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zhuang-ABCA-2.html">MERFISH spatial transcriptomics dataset of a single adult mouse brain (Zhuang-ABCA-2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zhuang-ABCA-3.html">MERFISH spatial transcriptomics dataset of a single adult mouse brain (Zhuang-ABCA-3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Zhuang-ABCA-4.html">MERFISH spatial transcriptomics dataset of a single adult mouse brain (Zhuang-ABCA-4)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Consensus-WMB-dataset.html">Consensus Whole Mouse Brain dataset (Macosko, Zeng)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Consensus-WMB-10X.html">Consensus Whole Mouse Brain single cell/nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Consensus-WMB-taxonomy.html">Consensus Whole Mouse Brain integrated taxonomy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Dev-Mouse-Vis-Cortex-dataset.html">Developing Mouse - Visual Cortex</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Dev-Mouse-Vis-Cortex-10X.html">Developing Mouse - Visual Cortex single cell transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/Dev-Mouse-Vis-Cortex-taxonomy.html">Developing Mouse - Visual Cortex taxonomy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/WHB_dataset.html">Human whole-brain transcriptomic cell type atlas (Kimberly Siletti)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WHB-10Xv3.html">Human brain 10Xv3 single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WHB-10X-clustering.html">Clustering analysis of whole human brain 10X single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/WHB-taxonomy.html">Human brain taxonomy of cell types</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/ASAP-PMDBS_dataset.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (ASAP-PMDBS)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/ASAP-PMDBS-10X.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Data Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/ASAP-PMDBS-MapMyCells.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Mapping to the Whole Human Brain (WHB) and Seattle Alzheimer’s Disease Brain Cell Atlas (SEA-AD) Taxonomies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/HMBA-BG_dataset.html">Human-Mammalian Brain - Basal Ganglia: Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-BG-taxonomy.html">Human-Mammalian Brain - Basal Ganglia 10X snRNASeq data: clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-10XMultiome-BG-Cross-Species.html">Human-Mammalian Brain - Basal Ganglia 10X snRNASeq data: Cross-Species gene expression across species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-10XMultiome-BG.html">Human-Mammalian Brain - Basal Ganglia 10X snRANSeq data: Individual species gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-Spatial-BG.html">Human-Mammalian Brain - Basal Ganglia: spatial transcriptomic cells and nuclei for each species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-Macaque-PatchSeq-BG.html">Human-Mammalian Brain - Basal Ganglia: Macaque Patch-seq cells multimodal data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/HMBA-Subcortex-Marmoset-dataset.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex: Taxonomy and Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-Subcortex-taxonomy-Marmoset.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortical Cell Atlas (MSCA) Cell Type Taxonomy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-Subcortex-10XMultiome-Marmoset.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex: 10X snRNA-seq Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/HMBA-Subcortex-Spatial-Marmoset.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex: 10X Xenium Spatial Transcriptomics Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/SEA-AD-dataset.html">SEA-AD datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-taxonomy.html">SEA-AD - Multiregion taxonomy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-Multiregion-10X.html">SEA-AD - Multiregion single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-taxonomy.html">SEA-AD - Caudate Nucleus taxonomy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-10X.html">SEA-AD - Caudate Nucleus single nucleus transcriptomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../descriptions/SEA-AD-CaH-spatial.html">SEA-AD - Caudate Nucleus spatial transcriptomes</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">NOTEBOOKS</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/notebook_subtitle1.html">Mouse whole-brain transcriptomic cell type atlas (Hongkui Zeng)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cluster_annotation_tutorial.html">10x RNA-seq clustering analysis and annotation (CCN20230722)</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../descriptions/notebook_subtitle2.html">10x scRNA-seq gene expression data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="10x_snRNASeq_tutorial_part_1.html">10x RNA-seq gene expression data (part 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10x_snRNASeq_tutorial_part_2a.html">10x RNA-seq gene expression data (part 2a)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10x_snRNASeq_tutorial_part_2b.html">10x RNA-seq gene expression data (part 2b)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../descriptions/notebook_subtitle3.html">MERFISH whole brain spatial transcriptomics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="merfish_tutorial_part_1.html">MERFISH whole brain spatial transcriptomics (part 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="merfish_tutorial_part_2a.html">MERFISH whole brain spatial transcriptomics (part 2a)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="merfish_tutorial_part_2b.html">MERFISH whole brain spatial transcriptomics (part 2b)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="merfish_imputed_genes_example.html">MERFISH whole brain spatial transcriptomics cells with imputed genes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster_groups_and_embeddings_tutorial.html">Cluster neighborhoods and embeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster_neighborhood_gallery.html">Cell type neighborhood gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ccf_and_parcellation_annotation_tutorial.html">Allen Mouse Common Coordinate Framework (2020 version)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="merfish_ccf_registration_tutorial.html">MERFISH CCF mapped coordinates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Consensus-WMB-notebooks.html">Consensus Mouse notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="consensus_mouse_clustering_analysis_and_annotation.html">Consensus Whole Mouse Brain #1: Clustering and Annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consensus_mouse_10X_snRNASeq.html">Consensus Whole Mouse Brain #2: 10X gene expression</a></li>
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Dev-Mouse-Vis-Cortex-notebooks.html">Developing Mouse - Visual Cortex notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dev_mouse_vis_cortex_clustering_analysis_and_annotation.html">Developing Mouse - Visual Cortex 10X scRNASeq analysis: clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_mouse_vis_cortex_10X_scRNASeq.html">Developing Mouse - Visual Cortex: 10X gene expression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/Zeng_Aging_Mouse_notebooks.html">Aging Mouse Notebooks (Hongkui Zeng)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Zeng_Aging_Mouse_clustering_analysis_and_annotation.html">Mouse Aging clustering analysis and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Zeng_Aging_Mouse_10x_snRNASeq_tutorial.html">Mouse Aging 10X RNA-seq gene expression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/notebook_subtitle4.html">A molecularly defined and spatially resolved cell atlas of the whole mouse brain (Xiaowei Zhuang)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="zhuang_merfish_tutorial.html">MERFISH whole mouse brain spatial transcriptomics (Xiaowei Zhuang)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/WHB_notebooks.html">Whole Human Brain 10x scRNA-seq gene expression data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="WHB_cluster_annotation_tutorial.html">Whole Human Brain 10x RNA-seq clustering analysis and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WHB-10x_snRNASeq_tutorial_part_1.html">Whole Human Brain (WHB) 10x RNA-seq gene expression data (part 1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WHB-10x_snRNASeq_tutorial_part_2.html">Whole Human Brain 10x RNA-seq gene expression data (part 2)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/ASAP-PMDBS_notebooks.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (ASAP-PMDBS) Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="asap_pmdbs_data_and_metadata.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Data Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="asap_pmdbs_siletti_taxonomy.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Mapping to the Whole Human Brain Taxonomy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="asap_pmdbs_seaad_taxonomy.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Mapping to the SEA-AD Taxonomy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="asap_pmdbs_gene_expression.html">ASAP Human Postmortem-Derived Brain Sequencing Collection (PMDBS): Gene Expression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/HMBA-BG_notebooks.html">Human-Mammalian Brain - Basal Ganglia: Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="hmba_bg_clustering_analysis_and_annotation.html">Human-Mammalian Brain - Basal Ganglia 10X snRNASeq analysis: clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_bg_10X_snRNASeq_tutorial.html">Human-Mammalian Brain - Basal Ganglia 10X snRANSeq analysis: gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_bg_spatial_slabs_and_taxonomy.html">Human-Mammalian Brain - Basal Ganglia spatial transcriptomic slab coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_bg_spatial_genes.html">Human-Mammalian Brain - Basal Ganglia spatial transcriptomics gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_bg_macaque_patchseq.html">Human-Mammalian Brain - Basal Ganglia Patchseq</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../descriptions/HMBA-Subcortex-Marmoset-notebooks.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex: Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="hmba_subcortex_marmoset_clustering_analysis_and_annotation.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex 10X snRNA-seq: Clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_subcortex_marmoset_10X_RNASeq.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex 10X snRNA-seq: Gene Expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_subcortex_marmoset_spatial_slabs_and_taxonomy.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex Xenium Spatial Transcriptomics: Slab coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hmba_subcortex_marmoset_spatial_genes.html">Human and Mammalian Brain Atlas (HMBA) - Marmoset Subcortex Xenium Spatial Transcriptomics: Gene Expression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../descriptions/SEA-AD-notebooks.html">SEA-AD - notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_clustering_analysis_and_annotation.html">SEA-AD Multiregion taxonomy and snRNASeq analysis: clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_multiregion_10X_RNASeq.html">SEA-AD Mutlitregion taxonomy and snRNASeq analysis: 10X gene expression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH snRNASeq analysis: clustering and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_10X_RNASeq.html">SEA-AD CaH: 10X gene expression</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">SEA-AD CaH spatial transcriptomic coordinates and annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sea-ad_cah_spatial_genes.html">SEA-AD CaH spatial transcriptomics gene expression</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">ADDITIONAL RESOURCES</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../docs/README.html">Resource Pages</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../docs/abbreviation_terms/README.html">Abbreviation lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/cluster_annotations/README.html">Cluster annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/gene_lists/README.html">Gene lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/parcellation_annotations/README.html">Parcellation annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/neuroglancer_hmba/README.html">HMBA Basal Ganglia: Neuroglancer Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docs/supplemental_metadata_descriptions/README.html">Supplemental metadata</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AllenInstitute/abc_atlas_access" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AllenInstitute/abc_atlas_access/issues/new?title=Issue%20on%20page%20%2Fnotebooks/sea-ad_cah_spatial_sections_and_taxonomy.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/sea-ad_cah_spatial_sections_and_taxonomy.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SEA-AD CaH spatial transcriptomic coordinates and annotation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-overview">Data Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-metadata">Cell metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#donor-specimen-and-disease-metadata">Donor, Specimen, and disease metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specimen-metadata">Specimen metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#disease-metadata">Disease metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-color-and-feature-order">Adding color and feature order</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-sections">Plotting the Sections</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#displaying-the-sections">Displaying the sections</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-mapping">Taxonomy mapping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-taxonomy">Plotting the taxonomy</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sea-ad-cah-spatial-transcriptomic-coordinates-and-annotation">
+<h1>SEA-AD CaH spatial transcriptomic coordinates and annotation<a class="headerlink" href="#sea-ad-cah-spatial-transcriptomic-coordinates-and-annotation" title="Link to this heading">#</a></h1>
+<p>The SEA-AD - Caudate Nucleus spatial transcriptomics dataset is made up of 963,299
+cell bodies derived from 9 donors across 25 blocked Xenium sections spanning
+the Alzheimer’s disease spectrum. The dataset are mapped onto the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cach_clustering_analysis_and_annotation.html">SEA-AD CaH Taxonomy</a>.</p>
+<p>In this notebook, we walk through the data available in this release and show how they are joined together to enable analyses at the cell level.</p>
+<p>You need to be connected to the internet to run this notebook and have run through the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/getting_started.html">getting started notebook</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc_atlas_access.abc_atlas_cache.abc_project_cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbcProjectCache</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We will interact with the data using the <strong>AbcProjectCache</strong>. This cache object tracks which data has been downloaded and serves the path to the requested data on disk. For metadata, the cache can also directly serve up a Pandas DataFrame. See the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/getting_started.html"><code class="docutils literal notranslate"><span class="pre">getting_started</span></code></a> notebook for more details on using the cache including installing it if it has not already been.</p>
+<p><strong>Change the download_base variable to where you would like to download the data in your system.</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">download_base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../../data/abc_atlas'</span><span class="p">)</span>
+<span class="n">abc_cache</span> <span class="o">=</span> <span class="n">AbcProjectCache</span><span class="o">.</span><span class="n">from_cache_dir</span><span class="p">(</span>
+    <span class="n">cache_dir</span><span class="o">=</span><span class="n">download_base</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">abc_cache</span><span class="o">.</span><span class="n">current_manifest</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
+  warnings.warn(msg, UserWarning)
+/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
+releases/20261130/manifest.json
+which is newer than the most recent manifest file you have previously been working with
+releases/20261201/manifest.json
+It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
+type.load_manifest('releases/20261201/manifest.json')
+  warnings.warn(msg, OutdatedManifestWarning)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
+</pre></div>
+</div>
+</div>
+</div>
+<section id="data-overview">
+<h2>Data Overview<a class="headerlink" href="#data-overview" title="Link to this heading">#</a></h2>
+<p>Below we list the available metadata and expression matrix files available for the SEA-AD CaH Xenium dataset.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataset_name</span> <span class="o">=</span> <span class="s1">'SEA-AD-CaH-Xenium'</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dataset: </span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">metadata_files</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">list_metadata_files</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Metadata files: </span><span class="si">{</span><span class="n">metadata_files</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">expression_matrix_files</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">list_expression_matrix_files</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expression matrix files: </span><span class="si">{</span><span class="n">expression_matrix_files</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dataset: SEA-AD-CaH-Xenium
+Metadata files: ['cell_metadata', 'disease', 'donor', 'example_gene_expression', 'gene', 'mmc_results', 'specimen_metadata', 'value_sets']
+Expression matrix files: ['CaH-Xenium/log2', 'CaH-Xenium/raw']
+</pre></div>
+</div>
+</div>
+</div>
+<section id="cell-metadata">
+<h3>Cell metadata<a class="headerlink" href="#cell-metadata" title="Link to this heading">#</a></h3>
+<p>Essential cell metadata is stored as a CSV file that we load as a Pandas DataFrame. Each row represents one cell indexed by a <em>cell label</em>. The <em>cell label</em> is the concatenation of the specimen barcode, the id from the Xenium platform, and a date.</p>
+<p>Each cell is associated with a <em>brain section label</em>, <em>donor label</em>, <em>feature_matrix_label</em> and <em>dataset_label</em> identifying which data package this cell is part of. This metadata file will be combined with other metadata files that come with this package to add information associated with the donor, coordinates, taxonomy assignments, and more.</p>
+<p>Below, we load the first of the metadata used in this tutorial.</p>
+<p>The command we use below both downloads the data if it is not already available in the local cache and loads the data as a Pandas DataFrame. This pattern of loading metadata is repeated throughout the tutorials.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'cell_metadata'</span><span class="p">,</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"cell_label"</span><span class="p">:</span> <span class="nb">str</span><span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'cell_label'</span><span class="p">)</span>
+<span class="n">cell_metadata</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_metadata.csv: 100%|██████████| 355M/355M [00:09&lt;00:00, 36.5MMB/s]    
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>brain_section_label</th>
+      <th>brain_section_barcode</th>
+      <th>segmentation_method</th>
+      <th>cell_area</th>
+      <th>nucleus_area</th>
+      <th>total_counts</th>
+      <th>transcript_counts</th>
+      <th>control_probe_counts</th>
+      <th>Used in analysis</th>
+      <th>donor_label</th>
+      <th>x_experiment</th>
+      <th>y_experiment</th>
+      <th>feature_matrix_label</th>
+      <th>dataset_label</th>
+    </tr>
+    <tr>
+      <th>cell_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1417649873_aaabkjfl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>77.397815</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>2873.683077</td>
+      <td>19562.403493</td>
+      <td>CaH-Xenium</td>
+      <td>SEA-AD-CaH-Xenium</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaadgmad-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>46.736720</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>3404.344554</td>
+      <td>18042.061121</td>
+      <td>CaH-Xenium</td>
+      <td>SEA-AD-CaH-Xenium</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalcohl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>49.987971</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>3807.791820</td>
+      <td>19874.499081</td>
+      <td>CaH-Xenium</td>
+      <td>SEA-AD-CaH-Xenium</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalgkhn-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>53.781096</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>2939.943417</td>
+      <td>20208.759191</td>
+      <td>CaH-Xenium</td>
+      <td>SEA-AD-CaH-Xenium</td>
+    </tr>
+    <tr>
+      <th>1417649873_aabcbjaf-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>35.808908</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>2903.243911</td>
+      <td>19543.173254</td>
+      <td>CaH-Xenium</td>
+      <td>SEA-AD-CaH-Xenium</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="donor-specimen-and-disease-metadata">
+<h3>Donor, Specimen, and disease metadata<a class="headerlink" href="#donor-specimen-and-disease-metadata" title="Link to this heading">#</a></h3>
+<p>The first two associated metadata we load are the <code class="docutils literal notranslate"><span class="pre">donor</span></code>, <code class="docutils literal notranslate"><span class="pre">specimen_metadta</span></code>, and <code class="docutils literal notranslate"><span class="pre">disease</span></code> tables. The donor table includes donor demographics such as species, age, sex, race, and education, along with brain tissue metrics. This table also indicates which study a donor was enrolled in (ACT or ADRC). The specimen table contains information on brain sections/specimen that data originate from as well as the brain section order. The disease table contains disease progression metrics and other pathology data. Definitions of many of these columns can be found <a class="reference external" href="https://cdn.prod.website-files.com/689cfbd308fa7373b604d290/6a458356cbaf777f617ae687_sea-ad_donorindex_dataelementbriefdescriptions_063026.pdf">here</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">donor</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'donor'</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'donor_label'</span><span class="p">)</span>
+<span class="n">donor</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>donor.csv: 100%|██████████| 2.59k/2.59k [00:00&lt;00:00, 48.2kMB/s]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>donor_species</th>
+      <th>species_scientific_name</th>
+      <th>species_genus</th>
+      <th>donor_age</th>
+      <th>donor_age_value</th>
+      <th>age_at_death_reference_point</th>
+      <th>donor_age_unit</th>
+      <th>donor_sex</th>
+      <th>donor_gender</th>
+      <th>donor_race</th>
+      <th>...</th>
+      <th>Race (choice=Unknown or unreported)</th>
+      <th>Race (choice=Other)</th>
+      <th>specify other race</th>
+      <th>Hispanic/Latino</th>
+      <th>Highest level of education</th>
+      <th>Years of education</th>
+      <th>PMI</th>
+      <th>Fresh Brain Weight</th>
+      <th>Brain pH</th>
+      <th>Primary Study Name</th>
+    </tr>
+    <tr>
+      <th>donor_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>H21.33.038</th>
+      <td>NCBITaxon:9606</td>
+      <td>Homo sapiens</td>
+      <td>Human</td>
+      <td>84 yrs</td>
+      <td>84</td>
+      <td>birth</td>
+      <td>years</td>
+      <td>Female</td>
+      <td>Female</td>
+      <td>White</td>
+      <td>...</td>
+      <td>Unchecked</td>
+      <td>Unchecked</td>
+      <td>NaN</td>
+      <td>No</td>
+      <td>High School</td>
+      <td>15</td>
+      <td>11.000000</td>
+      <td>1355.0</td>
+      <td>6.2</td>
+      <td>ACT</td>
+    </tr>
+    <tr>
+      <th>H20.33.001</th>
+      <td>NCBITaxon:9606</td>
+      <td>Homo sapiens</td>
+      <td>Human</td>
+      <td>82 yrs</td>
+      <td>82</td>
+      <td>birth</td>
+      <td>years</td>
+      <td>Male</td>
+      <td>Male</td>
+      <td>White</td>
+      <td>...</td>
+      <td>Unchecked</td>
+      <td>Unchecked</td>
+      <td>NaN</td>
+      <td>No</td>
+      <td>Bachelors</td>
+      <td>16</td>
+      <td>7.700000</td>
+      <td>1338.0</td>
+      <td>6.8</td>
+      <td>ACT</td>
+    </tr>
+    <tr>
+      <th>H21.33.002</th>
+      <td>NCBITaxon:9606</td>
+      <td>Homo sapiens</td>
+      <td>Human</td>
+      <td>70 yrs</td>
+      <td>70</td>
+      <td>birth</td>
+      <td>years</td>
+      <td>Female</td>
+      <td>Female</td>
+      <td>White</td>
+      <td>...</td>
+      <td>Unchecked</td>
+      <td>Unchecked</td>
+      <td>NaN</td>
+      <td>No</td>
+      <td>Graduate (PhD/Masters)</td>
+      <td>18</td>
+      <td>3.200000</td>
+      <td>972.0</td>
+      <td>6.8</td>
+      <td>ADRC Clinical Core</td>
+    </tr>
+    <tr>
+      <th>H20.33.031</th>
+      <td>NCBITaxon:9606</td>
+      <td>Homo sapiens</td>
+      <td>Human</td>
+      <td>87 yrs</td>
+      <td>87</td>
+      <td>birth</td>
+      <td>years</td>
+      <td>Female</td>
+      <td>Female</td>
+      <td>White</td>
+      <td>...</td>
+      <td>Unchecked</td>
+      <td>Unchecked</td>
+      <td>NaN</td>
+      <td>No</td>
+      <td>High School</td>
+      <td>12</td>
+      <td>7.916667</td>
+      <td>1181.0</td>
+      <td>6.4</td>
+      <td>ACT</td>
+    </tr>
+    <tr>
+      <th>H20.33.012</th>
+      <td>NCBITaxon:9606</td>
+      <td>Homo sapiens</td>
+      <td>Human</td>
+      <td>91 yrs</td>
+      <td>91</td>
+      <td>birth</td>
+      <td>years</td>
+      <td>Female</td>
+      <td>Female</td>
+      <td>White</td>
+      <td>...</td>
+      <td>Unchecked</td>
+      <td>Unchecked</td>
+      <td>NaN</td>
+      <td>No</td>
+      <td>Graduate (PhD/Masters)</td>
+      <td>18</td>
+      <td>7.716667</td>
+      <td>1110.0</td>
+      <td>6.6</td>
+      <td>ACT</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 25 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="specimen-metadata">
+<h3>Specimen metadata<a class="headerlink" href="#specimen-metadata" title="Link to this heading">#</a></h3>
+<p>Metadata describing the sections of the data including how the section slicing was performed, the id of the parent tissue (block) the section originates from as well as a ordinal for plotting the sections in order across donors.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">specimen</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'specimen_metadata'</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'brain_section_label'</span><span class="p">)</span>
+<span class="n">specimen</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>specimen_metadata.csv: 100%|██████████| 4.94k/4.94k [00:00&lt;00:00, 78.9kMB/s]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>brain_section_barcode</th>
+      <th>brain_section_plane_of_section</th>
+      <th>brain_section_depth</th>
+      <th>brain_block_label</th>
+      <th>donor_label</th>
+      <th>region_of_interest_label</th>
+      <th>region_of_interest_name</th>
+      <th>parcellation_term_identifier</th>
+      <th>brain_section_order</th>
+    </tr>
+    <tr>
+      <th>brain_section_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>H21.33.038.CX16.CaH.03.03</th>
+      <td>1417649873</td>
+      <td>coronal (rostral to caudal)</td>
+      <td>3</td>
+      <td>H21.33.038.CX16.CaH.03</td>
+      <td>H21.33.038</td>
+      <td>CaH</td>
+      <td>head of caudate</td>
+      <td>DHBA:10335</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>H21.33.038.CX16.CaH.03.04</th>
+      <td>1417649876</td>
+      <td>coronal (rostral to caudal)</td>
+      <td>4</td>
+      <td>H21.33.038.CX16.CaH.03</td>
+      <td>H21.33.038</td>
+      <td>CaH</td>
+      <td>head of caudate</td>
+      <td>DHBA:10335</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>H20.33.012.CX16.CaH.04.02</th>
+      <td>1417643099</td>
+      <td>coronal (rostral to caudal)</td>
+      <td>2</td>
+      <td>H20.33.012.CX16.CaH.04</td>
+      <td>H20.33.012</td>
+      <td>CaH</td>
+      <td>head of caudate</td>
+      <td>DHBA:10335</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>H20.33.012.CX16.CaH.04.05</th>
+      <td>1417643108</td>
+      <td>coronal (rostral to caudal)</td>
+      <td>5</td>
+      <td>H20.33.012.CX16.CaH.04</td>
+      <td>H20.33.012</td>
+      <td>CaH</td>
+      <td>head of caudate</td>
+      <td>DHBA:10335</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>H20.33.012.CX16.CaH.04.06</th>
+      <td>1417643111</td>
+      <td>coronal (rostral to caudal)</td>
+      <td>6</td>
+      <td>H20.33.012.CX16.CaH.04</td>
+      <td>H20.33.012</td>
+      <td>CaH</td>
+      <td>head of caudate</td>
+      <td>DHBA:10335</td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="disease-metadata">
+<h3>Disease metadata<a class="headerlink" href="#disease-metadata" title="Link to this heading">#</a></h3>
+<p>Information on any disease markers associated with this donor for instance Thal and Braak values.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">disease</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'disease'</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'donor_label'</span><span class="p">)</span>
+<span class="n">disease</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>disease.csv: 100%|██████████| 1.94k/1.94k [00:00&lt;00:00, 35.5kMB/s]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Overall AD neuropathological Change</th>
+      <th>Thal</th>
+      <th>Braak</th>
+      <th>CERAD score</th>
+      <th>Overall CAA Score</th>
+      <th>Highest Lewy Body Disease</th>
+      <th>Total Microinfarcts (not observed grossly)</th>
+      <th>Total microinfarcts in screening sections</th>
+      <th>Atherosclerosis</th>
+      <th>Arteriolosclerosis</th>
+      <th>LATE</th>
+      <th>Cognitive Status</th>
+      <th>Last CASI Score</th>
+      <th>Interval from last CASI in months</th>
+      <th>Last MMSE Score</th>
+      <th>Interval from last MMSE in months</th>
+      <th>Last MOCA Score</th>
+      <th>Interval from last MOCA in months</th>
+      <th>APOE Genotype</th>
+    </tr>
+    <tr>
+      <th>donor_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>H19.33.004</th>
+      <td>Not AD</td>
+      <td>Thal 0</td>
+      <td>Braak IV</td>
+      <td>Absent</td>
+      <td>Not identified</td>
+      <td>Not Identified (olfactory bulb not assessed)</td>
+      <td>1</td>
+      <td>1</td>
+      <td>Mild</td>
+      <td>Moderate</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>85.0</td>
+      <td>3.5</td>
+      <td>25.0</td>
+      <td>3.5</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>H20.33.001</th>
+      <td>Low</td>
+      <td>Thal 2</td>
+      <td>Braak IV</td>
+      <td>Sparse</td>
+      <td>Not identified</td>
+      <td>Not Identified (olfactory bulb not assessed)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Mild</td>
+      <td>Mild</td>
+      <td>LATE Stage 2</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>18.2</td>
+      <td>28.0</td>
+      <td>18.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>H20.33.012</th>
+      <td>Low</td>
+      <td>Thal 1</td>
+      <td>Braak III</td>
+      <td>Absent</td>
+      <td>Not identified</td>
+      <td>Not Identified (olfactory bulb not assessed)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Mild</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>98.0</td>
+      <td>21.8</td>
+      <td>29.0</td>
+      <td>21.8</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>H20.33.017</th>
+      <td>High</td>
+      <td>Thal 4</td>
+      <td>Braak VI</td>
+      <td>Frequent</td>
+      <td>Moderate</td>
+      <td>Not Identified (olfactory bulb not assessed)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Mild</td>
+      <td>Mild</td>
+      <td>Unclassifiable</td>
+      <td>Dementia</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>H20.33.026</th>
+      <td>High</td>
+      <td>Thal 4</td>
+      <td>Braak VI</td>
+      <td>Frequent</td>
+      <td>Moderate</td>
+      <td>Amygdala-predominant</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Moderate</td>
+      <td>Moderate</td>
+      <td>LATE Stage 2</td>
+      <td>Dementia</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4/4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Join the donor, specimen, and disease tables with the cell metadata.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">specimen</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'brain_section_label'</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_specimen'</span><span class="p">)</span>
+<span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">donor</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'donor_label'</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_donor'</span><span class="p">)</span>
+<span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">disease</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'donor_label'</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_disease'</span><span class="p">)</span>
+<span class="n">cell_metadata</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>brain_section_label</th>
+      <th>brain_section_barcode</th>
+      <th>segmentation_method</th>
+      <th>cell_area</th>
+      <th>nucleus_area</th>
+      <th>total_counts</th>
+      <th>transcript_counts</th>
+      <th>control_probe_counts</th>
+      <th>Used in analysis</th>
+      <th>donor_label</th>
+      <th>...</th>
+      <th>Arteriolosclerosis</th>
+      <th>LATE</th>
+      <th>Cognitive Status</th>
+      <th>Last CASI Score</th>
+      <th>Interval from last CASI in months</th>
+      <th>Last MMSE Score</th>
+      <th>Interval from last MMSE in months</th>
+      <th>Last MOCA Score</th>
+      <th>Interval from last MOCA in months</th>
+      <th>APOE Genotype</th>
+    </tr>
+    <tr>
+      <th>cell_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1417649873_aaabkjfl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>77.397815</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>21.2</td>
+      <td>27.0</td>
+      <td>21.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaadgmad-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>46.736720</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>21.2</td>
+      <td>27.0</td>
+      <td>21.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalcohl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>49.987971</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>21.2</td>
+      <td>27.0</td>
+      <td>21.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalgkhn-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>53.781096</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>21.2</td>
+      <td>27.0</td>
+      <td>21.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+    <tr>
+      <th>1417649873_aabcbjaf-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>35.808908</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>Mild</td>
+      <td>Not Identified</td>
+      <td>No dementia</td>
+      <td>97.0</td>
+      <td>21.2</td>
+      <td>27.0</td>
+      <td>21.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3/3</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 67 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="adding-color-and-feature-order">
+<h3>Adding color and feature order<a class="headerlink" href="#adding-color-and-feature-order" title="Link to this heading">#</a></h3>
+<p>Each major feature in the donor and library table is associated with unique colors and an ordering with the set of values. Below we load the <code class="docutils literal notranslate"><span class="pre">value_sets</span></code> DataFrame which is a mapping from the various value in the donor and species tables to those colors and orderings. We incorporate these values into the cell metadata table.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">value_sets</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'value_sets'</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'label'</span><span class="p">)</span>
+<span class="n">value_sets</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>value_sets.csv: 100%|██████████| 15.6k/15.6k [00:00&lt;00:00, 215kMB/s]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>field</th>
+      <th>table</th>
+      <th>color_hex_triplet</th>
+      <th>order</th>
+      <th>description</th>
+      <th>external_identifier</th>
+    </tr>
+    <tr>
+      <th>label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2/2</th>
+      <td>APOE Genotype</td>
+      <td>disease</td>
+      <td>#fdd4c2</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2/3</th>
+      <td>APOE Genotype</td>
+      <td>disease</td>
+      <td>#fca082</td>
+      <td>2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2/4</th>
+      <td>APOE Genotype</td>
+      <td>disease</td>
+      <td>#fb6a4a</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3/3</th>
+      <td>APOE Genotype</td>
+      <td>disease</td>
+      <td>#e32f27</td>
+      <td>4</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3/4</th>
+      <td>APOE Genotype</td>
+      <td>disease</td>
+      <td>#b21218</td>
+      <td>5</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>FI</th>
+      <td>region_of_interest_label</td>
+      <td>library</td>
+      <td>#008080</td>
+      <td>7</td>
+      <td>agranular frontal insular cortex (area FI)</td>
+      <td>DHBA:10329</td>
+    </tr>
+    <tr>
+      <th>STG</th>
+      <td>region_of_interest_label</td>
+      <td>library</td>
+      <td>#006400</td>
+      <td>8</td>
+      <td>superior temporal gyrus</td>
+      <td>DHBA:12140</td>
+    </tr>
+    <tr>
+      <th>DFC</th>
+      <td>region_of_interest_label</td>
+      <td>library</td>
+      <td>#00008b</td>
+      <td>9</td>
+      <td>dorsolateral prefrontal cortex</td>
+      <td>DHBA:10173</td>
+    </tr>
+    <tr>
+      <th>AnG</th>
+      <td>region_of_interest_label</td>
+      <td>library</td>
+      <td>#00bfff</td>
+      <td>10</td>
+      <td>angular gyrus</td>
+      <td>DHBA:12136</td>
+    </tr>
+    <tr>
+      <th>V1C</th>
+      <td>region_of_interest_label</td>
+      <td>library</td>
+      <td>#9932cc</td>
+      <td>11</td>
+      <td>primary visual cortex (first visual cortex, st...</td>
+      <td>DHBA:10269</td>
+    </tr>
+  </tbody>
+</table>
+<p>204 rows × 6 columns</p>
+</div></div></div>
+</div>
+<p>We define a convenience function to add colors for the various values in the data (e.g. disease metrics and other donor values).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">input_value_set</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">input_value_set_label</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add color and order columns to the cell metadata dataframe based on the input</span>
+<span class="sd">    value set.</span>
+
+<span class="sd">    Columns are added as {input_value_set_label}_color and {input_value_set_label}_order.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cell_metadata_df : pd.DataFrame</span>
+<span class="sd">        DataFrame containing cell metadata.</span>
+<span class="sd">    input_value_set : pd.DataFrame</span>
+<span class="sd">        DataFrame containing the value set information.</span>
+<span class="sd">    input_value_set_label : str</span>
+<span class="sd">        The the column name to extract color and order information for. will be added to the cell metadata.</span>
+<span class="sd">    """</span>
+    <span class="n">cell_metadata_df</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">input_value_set_label</span><span class="si">}</span><span class="s1">_color'</span><span class="p">]</span> <span class="o">=</span> <span class="n">input_value_set</span><span class="p">[</span>
+        <span class="n">input_value_set</span><span class="p">[</span><span class="s1">'field'</span><span class="p">]</span> <span class="o">==</span> <span class="n">input_value_set_label</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cell_metadata_df</span><span class="p">[</span><span class="n">input_value_set_label</span><span class="p">]][</span><span class="s1">'color_hex_triplet'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">cell_metadata_df</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">input_value_set_label</span><span class="si">}</span><span class="s1">_order'</span><span class="p">]</span> <span class="o">=</span> <span class="n">input_value_set</span><span class="p">[</span>
+        <span class="n">input_value_set</span><span class="p">[</span><span class="s1">'field'</span><span class="p">]</span> <span class="o">==</span> <span class="n">input_value_set_label</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cell_metadata_df</span><span class="p">[</span><span class="n">input_value_set_label</span><span class="p">]][</span><span class="s1">'order'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Use our function to add the relevant color and order columns to our cell_metadata table.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add region of interest color and order</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'region_of_interest_label'</span><span class="p">)</span>
+<span class="c1"># Add disease color and order</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'APOE Genotype'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Arteriolosclerosis'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Atherosclerosis'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Braak'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'CERAD score'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Cognitive Status'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'LATE'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Highest Lewy Body Disease'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Overall AD neuropathological Change'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'Thal'</span><span class="p">)</span>
+<span class="c1"># Add donor sex/gender color and order</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'donor_sex'</span><span class="p">)</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'donor_gender'</span><span class="p">)</span>
+<span class="c1"># Add race</span>
+<span class="n">extract_value_set</span><span class="p">(</span><span class="n">cell_metadata</span><span class="p">,</span> <span class="n">value_sets</span><span class="p">,</span> <span class="s1">'donor_race'</span><span class="p">)</span>
+<span class="n">cell_metadata</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>brain_section_label</th>
+      <th>brain_section_barcode</th>
+      <th>segmentation_method</th>
+      <th>cell_area</th>
+      <th>nucleus_area</th>
+      <th>total_counts</th>
+      <th>transcript_counts</th>
+      <th>control_probe_counts</th>
+      <th>Used in analysis</th>
+      <th>donor_label</th>
+      <th>...</th>
+      <th>Overall AD neuropathological Change_color</th>
+      <th>Overall AD neuropathological Change_order</th>
+      <th>Thal_color</th>
+      <th>Thal_order</th>
+      <th>donor_sex_color</th>
+      <th>donor_sex_order</th>
+      <th>donor_gender_color</th>
+      <th>donor_gender_order</th>
+      <th>donor_race_color</th>
+      <th>donor_race_order</th>
+    </tr>
+    <tr>
+      <th>cell_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1417649873_aaabkjfl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>77.397815</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>#fb6a4a</td>
+      <td>2</td>
+      <td>#fcaf94</td>
+      <td>2</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#f7f184</td>
+      <td>125</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaadgmad-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>46.736720</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>#fb6a4a</td>
+      <td>2</td>
+      <td>#fcaf94</td>
+      <td>2</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#f7f184</td>
+      <td>125</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalcohl-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>49.987971</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>#fb6a4a</td>
+      <td>2</td>
+      <td>#fcaf94</td>
+      <td>2</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#f7f184</td>
+      <td>125</td>
+    </tr>
+    <tr>
+      <th>1417649873_aaalgkhn-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>53.781096</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>#fb6a4a</td>
+      <td>2</td>
+      <td>#fcaf94</td>
+      <td>2</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#f7f184</td>
+      <td>125</td>
+    </tr>
+    <tr>
+      <th>1417649873_aabcbjaf-1-20260511</th>
+      <td>H21.33.038.CX16.CaH.03.03</td>
+      <td>1417649873</td>
+      <td>Segmented by boundary stain (ATP1A1+CD45+E-Cad...</td>
+      <td>35.808908</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>False</td>
+      <td>H21.33.038</td>
+      <td>...</td>
+      <td>#fb6a4a</td>
+      <td>2</td>
+      <td>#fcaf94</td>
+      <td>2</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#565353</td>
+      <td>1</td>
+      <td>#f7f184</td>
+      <td>125</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 95 columns</p>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="plotting-the-sections">
+<h2>Plotting the Sections<a class="headerlink" href="#plotting-the-sections" title="Link to this heading">#</a></h2>
+<p>We define a helper function <em>plot_sections</em> to visualize the cells for a specified set of sections either by colorized metadata or gene expression. The code also allows for plotting the annotation polygons over the data if requested. This function can be used to plot individual frames as well.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_sections</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">section_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">cmap</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Colormap</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">fig_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="n">fig_height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="n">point_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">plot_labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">fix_bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Plot spatial transcriptomics data.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df: pandas.DataFrame</span>
+<span class="sd">        cell metadata data frame with x,y locations to plot.</span>
+<span class="sd">    feature: str</span>
+<span class="sd">        Expression value or color column to plot.</span>
+<span class="sd">    section_list: List[str]</span>
+<span class="sd">        List of section_plane ids to plot.</span>
+<span class="sd">    cmap: matplotlib.colors.Colormap</span>
+<span class="sd">        Colormap for expression features.</span>
+<span class="sd">    fig_width: int</span>
+<span class="sd">        Width of the plotted figure.</span>
+<span class="sd">    fig_height: int</span>
+<span class="sd">        Height of the plotted figure.</span>
+<span class="sd">    point_size: float</span>
+<span class="sd">        Size of the points to plot.</span>
+<span class="sd">    fix_bounds: bool</span>
+<span class="sd">        If True, fix the x and y bounds across all sections to be the same.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">section_list</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">section_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">section_list</span><span class="p">]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">section_list</span><span class="p">))</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="n">fig_width</span><span class="p">,</span> <span class="n">fig_height</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">section_list</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="p">[</span><span class="n">ax</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="s1">'x'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x'</span>
+    <span class="k">elif</span> <span class="s1">'x_experiment'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">x_col</span> <span class="o">=</span> <span class="s1">'x_experiment'</span>
+    <span class="k">if</span> <span class="s1">'y'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y'</span>
+    <span class="k">elif</span> <span class="s1">'y_experiment'</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">y_col</span> <span class="o">=</span> <span class="s1">'y_experiment'</span>
+
+    <span class="k">if</span> <span class="n">fix_bounds</span><span class="p">:</span>
+        <span class="n">x_min</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">x_col</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.8</span>
+        <span class="n">x_max</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">x_col</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.2</span>
+        <span class="n">y_min</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">y_col</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.8</span>
+        <span class="n">y_max</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">y_col</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.2</span>
+
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">section</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">section_list</span><span class="p">):</span>
+
+        <span class="n">filtered</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'brain_section_label'</span><span class="p">]</span> <span class="o">==</span> <span class="n">section</span><span class="p">]</span>
+        
+        <span class="n">xx</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">[</span><span class="n">x_col</span><span class="p">]</span>
+        <span class="n">yy</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">[</span><span class="n">y_col</span><span class="p">]</span>
+        <span class="n">vv</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">feature</span><span class="si">}</span><span class="s1">_color'</span><span class="p">]</span>
+        
+        <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">point_size</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">vv</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>      
+            <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">point_size</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">vv</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"."</span><span class="p">)</span>
+            
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fix_bounds</span><span class="p">:</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span><span class="p">)</span>
+        <span class="n">ylim</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylim</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+        
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">section</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+            <span class="n">unique_label_colors</span> <span class="o">=</span> <span class="p">(</span><span class="n">filtered</span><span class="p">[</span><span class="n">feature</span><span class="p">]</span> <span class="o">+</span> <span class="s1">','</span> <span class="o">+</span> <span class="n">vv</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+            <span class="n">unique_labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">label_color</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">label_color</span> <span class="ow">in</span> <span class="n">unique_label_colors</span><span class="p">])</span>
+            <span class="n">unique_colors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">label_color</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">label_color</span> <span class="ow">in</span> <span class="n">unique_label_colors</span><span class="p">])</span>
+
+            <span class="n">unique_order</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">feature</span><span class="si">}</span><span class="s1">_order'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+            <span class="n">term_order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">unique_order</span><span class="p">)</span>
+            <span class="n">unique_labels</span> <span class="o">=</span> <span class="n">unique_labels</span><span class="p">[</span><span class="n">term_order</span><span class="p">]</span>
+            <span class="n">unique_colors</span> <span class="o">=</span> <span class="n">unique_colors</span><span class="p">[</span><span class="n">term_order</span><span class="p">]</span>
+                
+            <span class="n">rects</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">unique_colors</span><span class="p">:</span>
+                <span class="n">rects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">color</span><span class="p">))</span>
+
+            <span class="k">if</span> <span class="n">plot_labels</span><span class="p">:</span>
+                <span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">rects</span><span class="p">,</span> <span class="n">unique_labels</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">scatt</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+        
+    <span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">wspace</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="displaying-the-sections">
+<h3>Displaying the sections<a class="headerlink" href="#displaying-the-sections" title="Link to this heading">#</a></h3>
+<p>We now have colors and coordinates and metadata, we plot the cells using the colors as defined in our term sets. Note that sections usually come from a single donor and therefore each section will only have one value that was associated with the donor.</p>
+<p>Below we trim the cells to those used in the analysis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_metadata</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="p">[</span><span class="n">cell_metadata</span><span class="p">[</span><span class="s1">'Used in analysis'</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">section_list</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'H20.33.012.CX16.CaH.04.05'</span><span class="p">,</span> <span class="s1">'H20.33.001.CX20.CaH.03.06'</span><span class="p">,</span>
+    <span class="s1">'H21.33.027.CX18.CaH.03.06'</span><span class="p">,</span> <span class="s1">'H21.33.002.CX18.CaH.02.01'</span><span class="p">,</span>
+    <span class="s1">'H20.33.026.CX18.CaH.03.05'</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">value_sets</span><span class="o">.</span><span class="n">field</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_sections</span><span class="p">(</span>
+        <span class="n">cell_metadata</span><span class="p">,</span>
+        <span class="n">field</span><span class="p">,</span>
+        <span class="n">section_list</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="k">break</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+</pre></div>
+</div>
+<img alt="../_images/dac475a3ebc85e7ac317e8fa8c6984c21d404bfe2453e88b99e67f31ca9be45a.png" src="../_images/dac475a3ebc85e7ac317e8fa8c6984c21d404bfe2453e88b99e67f31ca9be45a.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="taxonomy-mapping">
+<h2>Taxonomy mapping<a class="headerlink" href="#taxonomy-mapping" title="Link to this heading">#</a></h2>
+<p>Now that we have our base functions for plotting set up and we’ve exercised them using values donor level data, let’s load the taxonomy information so that we can plot the spatial locations of various cell types. Below, we load and merge all the information we need to plot cell colors and taxonomy as done in the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_clustering_analysis_and_annotation.html">previous SEA-AD CaH tutorials</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_to_cluster_membership</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="s1">'SEA-AD-CaH-Xenium'</span><span class="p">,</span> <span class="s1">'mmc_results'</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'cell_label'</span><span class="p">)</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="s1">'SEA-AD-CaH-taxonomy'</span><span class="p">,</span> <span class="s1">'cluster'</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'label'</span><span class="p">)</span>
+<span class="n">cluster_annotation_term</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="s1">'SEA-AD-CaH-taxonomy'</span><span class="p">,</span> <span class="s1">'cluster_annotation_term'</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'label'</span><span class="p">)</span>
+
+<span class="n">cluster_annotation_term_set</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-taxonomy'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'cluster_annotation_term_set'</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'label'</span><span class="p">)</span>
+
+<span class="n">cluster_to_cluster_annotation_membership</span> <span class="o">=</span> <span class="n">abc_cache</span><span class="o">.</span><span class="n">get_metadata_dataframe</span><span class="p">(</span>
+    <span class="n">directory</span><span class="o">=</span><span class="s1">'SEA-AD-CaH-taxonomy'</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s1">'cluster_to_cluster_annotation_membership'</span>
+<span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'cluster_annotation_term_label'</span><span class="p">)</span>
+
+<span class="n">membership_with_cluster_info</span> <span class="o">=</span> <span class="n">cluster_to_cluster_annotation_membership</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+    <span class="n">cluster</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'cluster_alias'</span><span class="p">)[[</span><span class="s1">'number_of_cells'</span><span class="p">]],</span>
+    <span class="n">on</span><span class="o">=</span><span class="s1">'cluster_alias'</span>
+<span class="p">)</span>
+
+<span class="n">membership_with_cluster_info</span> <span class="o">=</span> <span class="n">membership_with_cluster_info</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cluster_annotation_term</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_anno_term'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+
+<span class="n">membership_groupby</span> <span class="o">=</span> <span class="n">membership_with_cluster_info</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+    <span class="p">[</span><span class="s1">'cluster_alias'</span><span class="p">,</span> <span class="s1">'cluster_annotation_term_set_name'</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">cluster_details</span> <span class="o">=</span> <span class="n">membership_groupby</span><span class="p">[</span><span class="s1">'cluster_annotation_term_name'</span><span class="p">]</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+<span class="n">cluster_order</span> <span class="o">=</span> <span class="n">membership_groupby</span><span class="p">[</span><span class="s1">'term_order'</span><span class="p">]</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+
+<span class="n">cluster_colors</span> <span class="o">=</span> <span class="n">membership_groupby</span><span class="p">[</span><span class="s1">'color_hex_triplet'</span><span class="p">]</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+<span class="n">cluster_colors</span> <span class="o">=</span> <span class="n">cluster_colors</span><span class="p">[</span><span class="n">cluster_annotation_term_set</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]]</span>
+
+<span class="n">cell_extended</span> <span class="o">=</span> <span class="n">cell_metadata</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cell_to_cluster_membership</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">'inner'</span><span class="p">)</span>
+<span class="n">cell_extended</span> <span class="o">=</span> <span class="n">cell_extended</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cluster_colors</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'cluster_alias'</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_color'</span><span class="p">)</span>
+<span class="n">cell_extended</span> <span class="o">=</span> <span class="n">cell_extended</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cluster_order</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'cluster_alias'</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s1">'_order'</span><span class="p">)</span>
+<span class="n">cell_extended</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mmc_results.csv: 100%|██████████| 108M/108M [00:02&lt;00:00, 37.6MMB/s]   
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>brain_section_label</th>
+      <th>brain_section_barcode</th>
+      <th>segmentation_method</th>
+      <th>cell_area</th>
+      <th>nucleus_area</th>
+      <th>total_counts</th>
+      <th>transcript_counts</th>
+      <th>control_probe_counts</th>
+      <th>Used in analysis</th>
+      <th>donor_label</th>
+      <th>...</th>
+      <th>Neighborhood_conf</th>
+      <th>Subclass_conf</th>
+      <th>Supertype_conf</th>
+      <th>cluster_alias</th>
+      <th>Neighborhood_color</th>
+      <th>Subclass_color</th>
+      <th>Supertype_color</th>
+      <th>Neighborhood_order</th>
+      <th>Subclass_order</th>
+      <th>Supertype_order</th>
+    </tr>
+    <tr>
+      <th>cell_label</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1417642742_acceihdg-1-20260511</th>
+      <td>H20.33.001.CX20.CaH.03.06</td>
+      <td>1417642742</td>
+      <td>Segmented by interior stain (18S)</td>
+      <td>66.108752</td>
+      <td>49.446096</td>
+      <td>239</td>
+      <td>239</td>
+      <td>0</td>
+      <td>True</td>
+      <td>H20.33.001</td>
+      <td>...</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>0.807320</td>
+      <td>44</td>
+      <td>#6BBC6B</td>
+      <td>#94AF97</td>
+      <td>#A8CCA8</td>
+      <td>5</td>
+      <td>11</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <th>1417642742_acciallc-1-20260511</th>
+      <td>H20.33.001.CX20.CaH.03.06</td>
+      <td>1417642742</td>
+      <td>Segmented by interior stain (18S)</td>
+      <td>33.144689</td>
+      <td>18.604376</td>
+      <td>188</td>
+      <td>188</td>
+      <td>0</td>
+      <td>True</td>
+      <td>H20.33.001</td>
+      <td>...</td>
+      <td>0.999927</td>
+      <td>1.0</td>
+      <td>0.767159</td>
+      <td>36</td>
+      <td>#9A7345</td>
+      <td>#665C47</td>
+      <td>#B2AA9C</td>
+      <td>4</td>
+      <td>9</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <th>1417642742_accpdopd-1-20260511</th>
+      <td>H20.33.001.CX20.CaH.03.06</td>
+      <td>1417642742</td>
+      <td>Segmented by interior stain (18S)</td>
+      <td>35.763751</td>
+      <td>11.560000</td>
+      <td>142</td>
+      <td>142</td>
+      <td>0</td>
+      <td>True</td>
+      <td>H20.33.001</td>
+      <td>...</td>
+      <td>0.642588</td>
+      <td>1.0</td>
+      <td>0.982947</td>
+      <td>58</td>
+      <td>#459A8C</td>
+      <td>#53776C</td>
+      <td>#4B5F58</td>
+      <td>6</td>
+      <td>13</td>
+      <td>58</td>
+    </tr>
+    <tr>
+      <th>1417642742_acdaemfn-1-20260511</th>
+      <td>H20.33.001.CX20.CaH.03.06</td>
+      <td>1417642742</td>
+      <td>Segmented by interior stain (18S)</td>
+      <td>37.479689</td>
+      <td>30.028907</td>
+      <td>126</td>
+      <td>126</td>
+      <td>0</td>
+      <td>True</td>
+      <td>H20.33.001</td>
+      <td>...</td>
+      <td>0.999362</td>
+      <td>1.0</td>
+      <td>0.991184</td>
+      <td>58</td>
+      <td>#459A8C</td>
+      <td>#53776C</td>
+      <td>#4B5F58</td>
+      <td>6</td>
+      <td>13</td>
+      <td>58</td>
+    </tr>
+    <tr>
+      <th>1417642742_acdbmebk-1-20260511</th>
+      <td>H20.33.001.CX20.CaH.03.06</td>
+      <td>1417642742</td>
+      <td>Segmented by interior stain (18S)</td>
+      <td>62.405940</td>
+      <td>43.711252</td>
+      <td>203</td>
+      <td>203</td>
+      <td>0</td>
+      <td>True</td>
+      <td>H20.33.001</td>
+      <td>...</td>
+      <td>1.000000</td>
+      <td>1.0</td>
+      <td>0.752024</td>
+      <td>44</td>
+      <td>#6BBC6B</td>
+      <td>#94AF97</td>
+      <td>#A8CCA8</td>
+      <td>5</td>
+      <td>11</td>
+      <td>44</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 108 columns</p>
+</div></div></div>
+</div>
+<p>Merging in the taxonomy allows one to select cells by the specific taxons they are associated with, as we will see in a function we create below.</p>
+<section id="plotting-the-taxonomy">
+<h3>Plotting the taxonomy<a class="headerlink" href="#plotting-the-taxonomy" title="Link to this heading">#</a></h3>
+<p>Now that the taxonomy is loaded, we plot the the cells showing the spatial locations of the cell types in the Caudate.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Neighborhood'</span><span class="p">,</span> <span class="s1">'Subclass'</span><span class="p">,</span> <span class="s1">'Supertype'</span><span class="p">]:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plot_sections</span><span class="p">(</span>
+        <span class="n">cell_extended</span><span class="p">,</span>
+        <span class="n">field</span><span class="p">,</span>
+        <span class="n">section_list</span><span class="p">,</span>
+        <span class="n">plot_labels</span><span class="o">=</span><span class="n">field</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Neighborhood'</span><span class="p">,</span> <span class="s1">'Subclass'</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+</pre></div>
+</div>
+<img alt="../_images/ad833a8537a79f4f2949606ec9dbd96d049a86472ad114ad95eb1075dcb14cea.png" src="../_images/ad833a8537a79f4f2949606ec9dbd96d049a86472ad114ad95eb1075dcb14cea.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+</pre></div>
+</div>
+<img alt="../_images/d5ed4732255f83dd9296777b1cb8a7c71f85621174cf5db9107d7585f2f2ab9c.png" src="../_images/d5ed4732255f83dd9296777b1cb8a7c71f85621174cf5db9107d7585f2f2ab9c.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+/var/folders/kc/7glrmt5n67x16yj_tg86t49c0000gp/T/ipykernel_5394/2049200961.py:80: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax[idx].legend(loc=0)
+</pre></div>
+</div>
+<img alt="../_images/2e85392b1e2976445e4f44727de6f2798161736fad90dbeadcfbe39795504f61.png" src="../_images/2e85392b1e2976445e4f44727de6f2798161736fad90dbeadcfbe39795504f61.png" />
+</div>
+</div>
+<p>In the next tutorial, we will explore <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_spatial_genes.html">gene expression patterns across these spatial transcriptomics datasets</a>.</p>
+<p>To learn more about the taxonomy used in this notebook and the data it is derived from, see the <a class="reference external" href="https://alleninstitute.github.io/abc_atlas_access/notebooks/sea-ad_cah_clustering_analysis_and_annotation.html">SEA-AD CaH Clustering Analysis and Taxonomy notebook</a>.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sea-ad_cah_10X_RNASeq.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">SEA-AD CaH: 10X gene expression</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sea-ad_cah_spatial_genes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">SEA-AD CaH spatial transcriptomics gene expression</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-overview">Data Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-metadata">Cell metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#donor-specimen-and-disease-metadata">Donor, Specimen, and disease metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specimen-metadata">Specimen metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#disease-metadata">Disease metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-color-and-feature-order">Adding color and feature order</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-sections">Plotting the Sections</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#displaying-the-sections">Displaying the sections</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-mapping">Taxonomy mapping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-taxonomy">Plotting the taxonomy</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Allen Institute
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
