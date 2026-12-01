@@ -650,17 +650,6 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:665: UserWarning: The manifest version recorded as last used for this cache -- releases/20261201/manifest.json-- is not a valid manifest for this dataset. Loading latest version -- releases/20261130/manifest.json -- instead.
-  warnings.warn(msg, UserWarning)
-/Users/chris.morrison/src/abc_atlas_access/src/abc_atlas_access/abc_atlas_cache/cloud_cache.py:697: OutdatedManifestWarning: You are loading
-releases/20261130/manifest.json
-which is newer than the most recent manifest file you have previously been working with
-releases/20261201/manifest.json
-It is possible that some data files have changed between these two data releases, which will force you to re-download those data files (currently downloaded files will not be overwritten). To continue using releases/20261201/manifest.json, run
-type.load_manifest('releases/20261201/manifest.json')
-  warnings.warn(msg, OutdatedManifestWarning)
-</pre></div>
-</div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'releases/20261201/manifest.json'
 </pre></div>
 </div>
@@ -1725,13 +1714,6 @@ Expression matrix files: ['Xenium-CJ23.56.004-Subcortex-batch-normalized/ln', 'X
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.05.geojson: 100%|██████████| 1.11k/1.11k [00:00&lt;00:00, 12.3kMB/s]
-CJ23.56.004.CX.42.Plane.13.geojson: 100%|██████████| 1.30k/1.30k [00:00&lt;00:00, 19.4kMB/s]
-CJ23.56.004.CX.43.Plane.05.geojson: 100%|██████████| 1.40k/1.40k [00:00&lt;00:00, 14.9kMB/s]
-CJ23.56.004.CX.43.Plane.15.geojson: 100%|██████████| 1.75k/1.75k [00:00&lt;00:00, 51.0kMB/s]
-CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1.89k [00:00&lt;00:00, 47.1kMB/s]
-</pre></div>
-</div>
 <img alt="../_images/a0ad2444799ec2bce35b5a223a02d9c98c863db5a1aa17f7f7dc20dd85d06d20.png" src="../_images/a0ad2444799ec2bce35b5a223a02d9c98c863db5a1aa17f7f7dc20dd85d06d20.png" />
 </div>
 </div>
@@ -1751,9 +1733,6 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cell_to_cluster_membership.csv: 100%|██████████| 355M/355M [00:15&lt;00:00, 23.5MMB/s]    
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -2233,8 +2212,10 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1
             
         <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
         <span class="n">ylim</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylim</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">fix_bounds</span><span class="p">:</span>
             <span class="n">ylim</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylim</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span><span class="p">)</span>
         <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
         <span class="n">ax</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
@@ -2308,31 +2289,13 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.42.Plane.22.geojson: 100%|██████████| 1.73k/1.73k [00:00&lt;00:00, 38.1kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/36f59ae4fc84183da9aa537c60f290ae804aad78bc78d3e2b539df648ddd305b.png" src="../_images/36f59ae4fc84183da9aa537c60f290ae804aad78bc78d3e2b539df648ddd305b.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.04.geojson: 100%|██████████| 1.85k/1.85k [00:00&lt;00:00, 24.1kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/3cd0ffb756b04f4094ea3744b6641a4c4d321fc661989667069cc38718a75648.png" src="../_images/3cd0ffb756b04f4094ea3744b6641a4c4d321fc661989667069cc38718a75648.png" />
-<img alt="../_images/e5174d9d30a36127a799b8ae2c34bb5a5b4b9b3da636bf3f5a2be3c8cc936270.png" src="../_images/e5174d9d30a36127a799b8ae2c34bb5a5b4b9b3da636bf3f5a2be3c8cc936270.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.06.geojson: 100%|██████████| 1.75k/1.75k [00:00&lt;00:00, 29.0kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/bdc9142cbdb9efaa152d15baf6962e0184d229e5c297c19bad4a00571521aadb.png" src="../_images/bdc9142cbdb9efaa152d15baf6962e0184d229e5c297c19bad4a00571521aadb.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.08.geojson: 100%|██████████| 1.68k/1.68k [00:00&lt;00:00, 17.2kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/d45a8827c2c0a28734ae95b14ecf8bb9759f5de5a070b011622e9e669671feec.png" src="../_images/d45a8827c2c0a28734ae95b14ecf8bb9759f5de5a070b011622e9e669671feec.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.10.geojson: 100%|██████████| 1.23k/1.23k [00:00&lt;00:00, 24.3kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/7239d40fe8fd40621a9a20996af5194dc02f80461fe6e1a7826c572c792c2bb2.png" src="../_images/7239d40fe8fd40621a9a20996af5194dc02f80461fe6e1a7826c572c792c2bb2.png" />
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CJ23.56.004.CX.43.Plane.11.geojson: 100%|██████████| 1.31k/1.31k [00:00&lt;00:00, 29.9kMB/s]
-</pre></div>
-</div>
-<img alt="../_images/a8483455628fc0854f0216b8b350db404fb210144011716cf83fe65927a4e101.png" src="../_images/a8483455628fc0854f0216b8b350db404fb210144011716cf83fe65927a4e101.png" />
+<img alt="../_images/d6a2e0ca234ed19e9bb57bb76379871d33c675cf7ff6438a195c55148701ad23.png" src="../_images/d6a2e0ca234ed19e9bb57bb76379871d33c675cf7ff6438a195c55148701ad23.png" />
+<img alt="../_images/9c8a15b90446648704d141fe558f53a22f50cc3e919cbf560d55df6ff3e17d81.png" src="../_images/9c8a15b90446648704d141fe558f53a22f50cc3e919cbf560d55df6ff3e17d81.png" />
+<img alt="../_images/261cea1d540dd62cdba8454e5fb67ef02ce919f8d12508f3b1d91f43038ad53c.png" src="../_images/261cea1d540dd62cdba8454e5fb67ef02ce919f8d12508f3b1d91f43038ad53c.png" />
+<img alt="../_images/881febd4d920f3259b4ad311bda3748675fbac3086d26e261b692e577d334118.png" src="../_images/881febd4d920f3259b4ad311bda3748675fbac3086d26e261b692e577d334118.png" />
+<img alt="../_images/dcd718b7ccc95148a3e7491c9d5b4446abd8ec85d99a95f33071494ccee51000.png" src="../_images/dcd718b7ccc95148a3e7491c9d5b4446abd8ec85d99a95f33071494ccee51000.png" />
+<img alt="../_images/64762f322383d8aef1d6d3b0e86ec4d061b1239595184ec074f9714a8cbc9025.png" src="../_images/64762f322383d8aef1d6d3b0e86ec4d061b1239595184ec074f9714a8cbc9025.png" />
+<img alt="../_images/a294a68991e63e425c6edb975e87709e1e7655095d59d4e683c02211e7bebade.png" src="../_images/a294a68991e63e425c6edb975e87709e1e7655095d59d4e683c02211e7bebade.png" />
 </div>
 </div>
 <p>We can also plot the cells colored by their Cluster level.</p>
@@ -2369,7 +2332,7 @@ CJ23.56.004.CX.44.Plane.03.geojson: 100%|██████████| 1.89k/1
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b6e2bac659ca0fbc151220b20de0f0b21bb4b88c8b281274435a3ddfda5e451c.png" src="../_images/b6e2bac659ca0fbc151220b20de0f0b21bb4b88c8b281274435a3ddfda5e451c.png" />
+<img alt="../_images/8d18008487e8e62ea1e6eaa3782234f087f5b872c55cf44958c95a1e8e7b71e6.png" src="../_images/8d18008487e8e62ea1e6eaa3782234f087f5b872c55cf44958c95a1e8e7b71e6.png" />
 </div>
 </div>
 </section>
