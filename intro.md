@@ -95,6 +95,8 @@ notebook.
   * SEA-AD various
     * Fixed bug in combined race column with missing Hispanic marking data.
     * Removed extra space in LSX Neighborhood name in SEA-AD-CaH-taxonomy
+  * Update to Marmoset Subcortex geojsons. They are now in the slab plane
+    coordinate systems.
 * **[Release (version 20261130), abc_atlas_access (v1.4.3)]**
   * Release Marmoset Subcortical data, both snRNAseq and Xenium Spatial.
     * 678,917 single nuclei in the Marmoset Subcortex from 4 donors.
