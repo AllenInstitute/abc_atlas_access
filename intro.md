@@ -36,6 +36,8 @@ The Fall 2026 public beta data release includes:
   (ASAP)**
 * **[Human-Mammalian Brain - Basal Ganglia](descriptions/HMBA-BG_dataset.md)
   (HMBA)**
+* **[Human-Mammalian Brain - Marmoset Subcortex](descriptions/HMBA-Subcortex-Marmoset-dataset.md)
+  (HMBA)**
 * **[SEA-AD: Multiregion and Caudate datasets](descriptions/SEA-AD-dataset.md)
   (SEA-AD)**
 
@@ -82,6 +84,8 @@ notebook.
 * **[Human Postmortem-Derived Brain Sequencing Collection](descriptions/ASAP-PMDBS_notebooks.md)
   (ASAP)**
 * **[Human-Mammalian Brain - Basal Ganglia](descriptions/HMBA-BG_notebooks.md)
+  (HMBA)**
+* **[Human-Mammalian Brain - Marmoset Subcortex](descriptions/HMBA-Subcortex-Marmoset-notebooks.md)
   (HMBA)**
 * **[SEA-AD: Multiregion and Caudate datasets](descriptions/SEA-AD-notebooks.md)
   (SEA-AD)**
